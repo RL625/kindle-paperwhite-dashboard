@@ -14,11 +14,12 @@
     font-family: Arial, "Noto Sans TC", sans-serif;
   }
   body {
-    font-size: 22px;
+    font-size: 24px;
   }
   .page {
     width: 100%;
-    padding: 18px 16px 12px;
+    min-height: 100%;
+    padding: 22px 18px 16px;
   }
 
   /* ===== 頂部 ===== */
@@ -26,8 +27,8 @@
     display: table;
     width: 100%;
     border-bottom: 4px solid #000;
-    padding-bottom: 10px;
-    margin-bottom: 6px;
+    padding-bottom: 14px;
+    margin-bottom: 10px;
   }
   .datebox, .clockbox {
     display: table-cell;
@@ -36,17 +37,17 @@
   .datebox { width: 58%; }
   .clockbox { width: 42%; text-align: right; }
   .eyebrow {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: bold;
     letter-spacing: 1px;
   }
   #date {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
-    margin-top: 6px;
+    margin-top: 8px;
   }
   #clock {
-    font-size: 72px;
+    font-size: 78px;
     line-height: 1;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
@@ -55,12 +56,12 @@
   /* ===== 天氣 ===== */
   .weather {
     border-bottom: 3px solid #000;
-    padding: 14px 0 16px;
+    padding: 20px 0 22px;
   }
   .weatherhead {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: bold;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
   .weathergrid {
     display: table;
@@ -74,20 +75,20 @@
   .weatherextra {
     width: 52%;
     border-left: 2px solid #444;
-    padding-left: 18px;
+    padding-left: 20px;
   }
   #temp {
-    font-size: 64px;
+    font-size: 70px;
     font-weight: bold;
     line-height: 1;
   }
   #condition {
-    font-size: 26px;
-    margin-top: 6px;
+    font-size: 28px;
+    margin-top: 10px;
   }
   .small {
-    font-size: 22px;
-    line-height: 1.7;
+    font-size: 24px;
+    line-height: 1.8;
   }
 
   /* ===== 行情 ===== */
@@ -95,66 +96,66 @@
     display: table;
     width: 100%;
     table-layout: fixed;
-    padding: 16px 0 10px;
+    padding: 22px 0 16px;
   }
   .market {
     display: table-cell;
     width: 33.33%;
-    padding: 4px 8px;
+    padding: 6px 10px;
     vertical-align: top;
   }
   .market + .market {
     border-left: 2px solid #333;
   }
   .asset {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: bold;
     border-bottom: 2px solid #555;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
   }
   .price {
-    font-size: 32px;
+    font-size: 36px;
     font-weight: bold;
-    margin-top: 12px;
+    margin-top: 14px;
     overflow-wrap: break-word;
   }
   .change {
-    font-size: 20px;
-    margin-top: 8px;
+    font-size: 22px;
+    margin-top: 10px;
   }
   .sub {
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.5;
-    margin-top: 6px;
+    margin-top: 8px;
     color: #222;
   }
 
   /* ===== 頁腳 ===== */
   .foot {
     border-top: 3px solid #000;
-    padding-top: 10px;
-    font-size: 18px;
-    line-height: 1.5;
+    padding-top: 14px;
+    font-size: 20px;
+    line-height: 1.55;
   }
   .status {
-    font-size: 16px;
-    margin-top: 4px;
+    font-size: 17px;
+    margin-top: 6px;
     color: #222;
   }
   .up, .down { font-weight: bold; }
 
-  /* 橫式時稍微壓縮高度，但仍保持大字 */
+  /* 橫式時稍微壓縮 */
   @media (orientation: landscape) {
-    .page { padding: 10px 14px 8px; }
-    #clock { font-size: 60px; }
-    #temp { font-size: 52px; }
-    .weather { padding: 8px 0 10px; }
-    .markets { padding: 10px 0 6px; }
-    .asset { font-size: 22px; padding-bottom: 6px; }
-    .price { font-size: 28px; margin-top: 8px; }
-    .change { font-size: 18px; }
-    .foot { font-size: 16px; padding-top: 6px; }
-    .status { font-size: 14px; }
+    .page { padding: 12px 16px 10px; }
+    #clock { font-size: 64px; }
+    #temp { font-size: 56px; }
+    .weather { padding: 10px 0 12px; }
+    .markets { padding: 12px 0 8px; }
+    .asset { font-size: 24px; padding-bottom: 6px; }
+    .price { font-size: 30px; margin-top: 8px; }
+    .change { font-size: 20px; }
+    .foot { font-size: 17px; padding-top: 8px; }
+    .status { font-size: 15px; }
   }
 </style>
 </head>
