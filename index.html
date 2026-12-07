@@ -7,49 +7,225 @@
 <title>電子紙資訊看板</title>
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #fff; color: #111; }
-  body { font-family: Arial, "Noto Sans TC", sans-serif; }
-  .page { width: 100%; max-width: 1000px; margin: 0 auto; padding: 22px 24px 16px; }
-  .top { display: table; width: 100%; border-bottom: 3px solid #111; padding-bottom: 12px; }
-  .datebox, .clockbox { display: table-cell; vertical-align: middle; }
-  .datebox { width: 58%; }
-  .clockbox { width: 42%; text-align: right; }
-  .eyebrow { font-size: 18px; font-weight: bold; letter-spacing: 1px; }
-  #date { font-size: 24px; font-weight: bold; margin-top: 7px; }
-  #clock { font-size: 64px; line-height: 1.1; font-weight: bold; font-variant-numeric: tabular-nums; }
-  .weather { border-bottom: 2px solid #222; padding: 15px 0 17px; }
-  .weatherhead { font-size: 19px; font-weight: bold; margin-bottom: 10px; }
-  .weathergrid { display: table; width: 100%; }
-  .weathermain, .weatherextra { display: table-cell; vertical-align: middle; }
-  .weathermain { width: 50%; }
-  .weatherextra { width: 50%; border-left: 1px solid #777; padding-left: 18px; }
-  #temp { font-size: 48px; font-weight: bold; line-height: 1.1; }
-  #condition { font-size: 20px; margin-top: 5px; }
-  .small { font-size: 17px; line-height: 1.7; }
-  .markets { display: table; width: 100%; table-layout: fixed; padding: 16px 0 10px; }
-  .market { display: table-cell; width: 33.33%; padding: 4px 12px; vertical-align: top; }
-  .market + .market { border-left: 2px solid #555; }
-  .asset { font-size: 21px; font-weight: bold; border-bottom: 1px solid #888; padding-bottom: 8px; }
-  .price { font-size: 28px; font-weight: bold; margin-top: 12px; overflow-wrap: break-word; }
-  .change { font-size: 17px; margin-top: 7px; }
-  .sub { font-size: 13px; line-height: 1.5; margin-top: 6px; color: #333; }
-  .foot { border-top: 2px solid #222; padding-top: 10px; font-size: 14px; line-height: 1.5; }
-  .status { font-size: 12px; margin-top: 5px; color: #333; }
-  .up { font-weight: bold; } .down { font-weight: bold; }
-  @media (max-width: 520px) {
-    .page { padding: 14px 12px; }
-    .eyebrow { font-size: 15px; }
-    #date { font-size: 17px; }
-    #clock { font-size: 42px; }
-    #temp { font-size: 38px; }
-    .weatherhead { font-size: 16px; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #111;
+    height: 100%;
+  }
+  body {
+    font-family: Arial, "Noto Sans TC", sans-serif;
+  }
+  .page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 18px 12px;
+  }
+
+  /* ===== 頂部：日期 + 時鐘 ===== */
+  .top {
+    display: table;
+    width: 100%;
+    border-bottom: 3px solid #111;
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+  }
+  .datebox, .clockbox {
+    display: table-cell;
+    vertical-align: middle;
+  }
+  .datebox { width: 55%; }
+  .clockbox { width: 45%; text-align: right; }
+  .eyebrow {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  #date {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 4px;
+  }
+  #clock {
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== 天氣 ===== */
+  .weather {
+    border-bottom: 2px solid #222;
+    padding: 12px 0 14px;
+  }
+  .weatherhead {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .weathergrid {
+    display: table;
+    width: 100%;
+  }
+  .weathermain, .weatherextra {
+    display: table-cell;
+    vertical-align: middle;
+  }
+  .weathermain { width: 48%; }
+  .weatherextra {
+    width: 52%;
+    border-left: 1px solid #777;
+    padding-left: 16px;
+  }
+  #temp {
+    font-size: 42px;
+    font-weight: bold;
+    line-height: 1.05;
+  }
+  #condition {
+    font-size: 18px;
+    margin-top: 4px;
+  }
+  .small {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ===== 行情三欄 ===== */
+  .markets {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    padding: 12px 0 8px;
+  }
+  .market {
+    display: table-cell;
+    width: 33.33%;
+    padding: 4px 10px;
+    vertical-align: top;
+  }
+  .market + .market {
+    border-left: 2px solid #555;
+  }
+  .asset {
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 1px solid #888;
+    padding-bottom: 6px;
+  }
+  .price {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 8px;
+    overflow-wrap: break-word;
+  }
+  .change {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .sub {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-top: 4px;
+    color: #333;
+  }
+
+  /* ===== 頁腳 ===== */
+  .foot {
+    border-top: 2px solid #222;
+    padding-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .status {
+    font-size: 11px;
+    margin-top: 3px;
+    color: #333;
+  }
+  .up { font-weight: bold; }
+  .down { font-weight: bold; }
+
+  /* ========== 直立（Portrait）窄螢幕 ========== */
+  @media (max-width: 600px) {
+    .page { padding: 12px 10px 8px; }
+    .eyebrow { font-size: 14px; }
+    #date { font-size: 16px; }
+    #clock { font-size: 38px; }
+    #temp { font-size: 36px; }
+    .weatherhead { font-size: 15px; }
     .weatherextra { padding-left: 10px; }
-    .small { font-size: 14px; }
-    .market { padding: 4px 7px; }
-    .asset { font-size: 16px; }
-    .price { font-size: 20px; }
-    .change { font-size: 14px; }
+    .small { font-size: 13px; }
+    .market { padding: 4px 6px; }
+    .asset { font-size: 15px; }
+    .price { font-size: 18px; }
+    .change { font-size: 13px; }
     .sub { font-size: 11px; }
+    .foot { font-size: 12px; }
+  }
+
+  /* ========== 橫式（Landscape） ========== */
+  @media (orientation: landscape) {
+    .page {
+      padding: 10px 16px 8px;
+      max-width: 1400px;
+    }
+    .top {
+      padding-bottom: 6px;
+    }
+    .eyebrow { font-size: 15px; }
+    #date { font-size: 18px; margin-top: 2px; }
+    #clock { font-size: 48px; }
+    .weather {
+      padding: 8px 0 10px;
+    }
+    .weatherhead {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    #temp { font-size: 36px; }
+    #condition { font-size: 16px; }
+    .small { font-size: 14px; line-height: 1.5; }
+    .weatherextra { padding-left: 14px; }
+    .markets {
+      padding: 8px 0 6px;
+    }
+    .market { padding: 2px 10px; }
+    .asset {
+      font-size: 16px;
+      padding-bottom: 4px;
+    }
+    .price {
+      font-size: 22px;
+      margin-top: 6px;
+    }
+    .change { font-size: 14px; margin-top: 3px; }
+    .sub { font-size: 11px; margin-top: 2px; }
+    .foot {
+      padding-top: 6px;
+      font-size: 12px;
+    }
+    .status { font-size: 10px; }
+  }
+
+  /* ========== 橫式 + 較大寬度（例如 1024px 以上） ========== */
+  @media (orientation: landscape) and (min-width: 900px) {
+    .page { padding: 12px 22px 10px; }
+    #clock { font-size: 56px; }
+    #temp { font-size: 42px; }
+    .asset { font-size: 18px; }
+    .price { font-size: 26px; }
+    .change { font-size: 15px; }
+  }
+
+  /* ========== 直立 + 較高解析度 ========== */
+  @media (orientation: portrait) and (min-width: 700px) {
+    .page { padding: 18px 22px 14px; }
+    #clock { font-size: 58px; }
+    #temp { font-size: 46px; }
+    .asset { font-size: 20px; }
+    .price { font-size: 26px; }
   }
 </style>
 </head>
