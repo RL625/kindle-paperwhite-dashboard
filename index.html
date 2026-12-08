@@ -28,7 +28,7 @@
     display: table;
     width: 100%;
     border-bottom: 8px solid #000;
-    padding-bottom: 45px;
+    padding-bottom: 55px;
     margin-bottom: 45px;
   }
   .datebox, .clockbox {
@@ -49,7 +49,7 @@
     white-space: nowrap;
   }
   #clock {
-    font-size: 115px;
+    font-size: 138px;
     line-height: 0.95;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
@@ -86,6 +86,11 @@
     font-weight: bold;
     line-height: 0.95;
   }
+  #weathericon {
+    font-size: 90px;
+    vertical-align: middle;
+    margin-right: 12px;
+  }
   #condition {
     font-size: 44px;
     font-weight: bold;
@@ -116,10 +121,23 @@
     border-left: 4px solid #000;
   }
   .asset {
-    font-size: 38px;
+    font-size: 36px;
     font-weight: bold;
     border-bottom: 4px solid #000;
     padding-bottom: 18px;
+    white-space: nowrap;
+  }
+  .logo {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  .logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
   .price {
     font-size: 48px;
@@ -143,7 +161,7 @@
     border-radius: 10px;
     padding: 8px 12px;
     letter-spacing: -0.5px;
-    box-shadow: 4px 4px 0px #666; /* 增加立體顯眼度 */
+    box-shadow: 4px 4px 0px #666;
   }
   
   .sub {
@@ -168,7 +186,7 @@
     <div class="weatherhead">天氣 WEATHER</div>
     <div class="weathergrid">
       <div class="weathermain">
-        <div id="temp">--°C</div>
+        <div><span id="weathericon">☁</span><span id="temp">--°C</span></div>
         <div id="condition">正在讀取台北天氣…</div>
       </div>
       <div class="weatherextra small">
@@ -181,7 +199,10 @@
 
   <div class="markets">
     <div class="market">
-      <div class="asset">BTC / 比特幣</div>
+      <div class="asset">
+        <span class="logo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="white" stroke="black" stroke-width="4"/><path d="M24 12h15c13 0 15 17 3 20 15 3 12 21-3 21H23M29 8v48M39 8v48" fill="none" stroke="black" stroke-width="5"/><path d="M22 22h17c7 0 7 9 0 9H22m0 9h19c8 0 8 10 0 10H22" fill="none" stroke="black" stroke-width="4"/></svg></span>
+        BTC / 比特幣
+      </div>
       <div class="price" id="btc">載入中</div>
       <div class="change-wrapper">
         <span class="change" id="btcchange">--</span>
@@ -189,7 +210,10 @@
       <div class="sub" id="btctime">來源：CoinGecko</div>
     </div>
     <div class="market">
-      <div class="asset">ETH / 以太幣</div>
+      <div class="asset">
+        <span class="logo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="32,2 9,34 32,46 55,34" fill="white" stroke="black" stroke-width="3"/><polygon points="32,51 9,39 32,62 55,39" fill="black" stroke="black" stroke-width="2"/><path d="M32 2v44M9 34l23 12 23-12" fill="none" stroke="black" stroke-width="2"/></svg></span>
+        ETH / 以太幣
+      </div>
       <div class="price" id="eth">載入中</div>
       <div class="change-wrapper">
         <span class="change" id="ethchange">--</span>
@@ -197,12 +221,15 @@
       <div class="sub" id="ethtime">來源：CoinGecko</div>
     </div>
     <div class="market">
-      <div class="asset">黃金 GOLD</div>
+      <div class="asset">
+        <span class="logo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M7 23L17 8h30l10 15z" fill="white" stroke="black" stroke-width="3"/><path d="M7 23h50l5 31H2z" fill="white" stroke="black" stroke-width="4"/><path d="M17 8l8 15M47 8l-8 15M13 34h38M11 44h42" stroke="black" stroke-width="2" fill="none"/></svg></span>
+        黃金 GOLD
+      </div>
       <div class="price" id="gold">載入中</div>
       <div class="change-wrapper">
         <span class="change" id="goldchange">--</span>
       </div>
-      <div class="sub" id="goldnote">USD / troy oz</div>
+      <div class="sub" id="goldnote">美元／金衡盎司</div>
     </div>
   </div>
 </div>
@@ -233,12 +260,10 @@
     req.send(null);
   }
   
-  // 【核心修正】強制數字格式化，絕對鎖定小數點位數
+  // 強制千分位 + 小數位鎖定
   function fmtGold(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
-    // 強制截斷至小數點後兩位，並補零
     var fixed = (Math.floor(n * 100) / 100).toFixed(2);
-    // 加上千分位逗號
     var parts = fixed.split(".");
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return parts.join(".");
@@ -246,7 +271,8 @@
 
   function fmtCrypto(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
-    return Math.round(n).toLocaleString("en-US");
+    var s = Math.round(n).toString();
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
   function setChange(id, value) {
@@ -255,7 +281,6 @@
       el.innerHTML = "暫無資料"; 
       return; 
     }
-    // 只顯示漲跌幅數字，不加 24h:
     var sign = value > 0 ? "+" : "";
     el.innerHTML = sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
   }
@@ -270,14 +295,17 @@
       var c = data.current;
       var code = c.weather_code;
       var desc = "多雲";
-      if (code === 0) desc = "晴朗";
-      else if (code === 1 || code === 2) desc = "晴時多雲";
-      else if (code === 3) desc = "陰天";
-      else if (code >= 45 && code <= 48) desc = "有霧";
-      else if (code >= 51 && code <= 67) desc = "毛毛雨／雨";
-      else if (code >= 71 && code <= 77) desc = "降雪";
-      else if (code >= 80 && code <= 82) desc = "陣雨";
-      else if (code >= 95) desc = "雷雨";
+      var icon = "☁";
+      if (code === 0) { desc = "晴朗"; icon = "☀️"; }
+      else if (code === 1 || code === 2) { desc = "晴時多雲"; icon = "🌤"; }
+      else if (code === 3) { desc = "陰天"; icon = "☁️"; }
+      else if (code >= 45 && code <= 48) { desc = "有霧"; icon = "🌫️"; }
+      else if (code >= 51 && code <= 67) { desc = "毛毛雨／雨"; icon = "🌧"; }
+      else if (code >= 71 && code <= 77) { desc = "降雪"; icon = "❄️"; }
+      else if (code >= 80 && code <= 82) { desc = "陣雨"; icon = "🌦"; }
+      else if (code >= 95) { desc = "雷雨"; icon = "⛈️"; }
+      
+      document.getElementById("weathericon").innerHTML = icon;
       document.getElementById("temp").innerHTML = Math.round(c.temperature_2m) + "°C";
       document.getElementById("condition").innerHTML = desc + "｜體感 " + Math.round(c.apparent_temperature) + "°C";
       document.getElementById("range").innerHTML = "今日高低溫：" + Math.round(data.daily.temperature_2m_max[0]) + " / " + Math.round(data.daily.temperature_2m_min[0]) + "°C";
@@ -305,14 +333,26 @@
         document.getElementById("goldnote").innerHTML = "API 連線失敗";
         return;
       }
-      // 【絕對鎖定】黃金價格小數點 2 位
-      document.getElementById("gold").innerHTML = "$" + fmtGold(data.price);
+      var price = data.price;
+      document.getElementById("gold").innerHTML = "$" + fmtGold(price);
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
-      
-      // 黃金 24 小時漲跌幅
-      if (typeof data.chp !== "undefined" && data.chp !== null) {
-        setChange("goldchange", data.chp);
-      } else {
+
+      // 用 localStorage 記住上次價格，計算漲跌幅
+      try {
+        var prev = localStorage.getItem("goldPrevPrice");
+        if (prev !== null) {
+          var prevNum = parseFloat(prev);
+          if (isFinite(prevNum) && prevNum > 0) {
+            var change = ((price - prevNum) / prevNum) * 100;
+            setChange("goldchange", change);
+          } else {
+            document.getElementById("goldchange").innerHTML = "--";
+          }
+        } else {
+          document.getElementById("goldchange").innerHTML = "--";
+        }
+        localStorage.setItem("goldPrevPrice", String(price));
+      } catch (e) {
         document.getElementById("goldchange").innerHTML = "--";
       }
     });
