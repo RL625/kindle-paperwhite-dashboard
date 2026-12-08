@@ -53,11 +53,12 @@ html, body {
   white-space: nowrap;
   letter-spacing: -7px;
 }
-/* ===== 天氣 ===== */
+/* ===== 天氣：高度為原始內容的 1.2 倍 ===== */
 .weather {
   border-bottom: 6px solid #000;
   padding: 17px 0 20px;
   margin-bottom: 12px;
+  box-sizing: border-box;
 }
 .weatherhead {
   font-size: 36px;
@@ -101,13 +102,11 @@ html, body {
   line-height: 1.7;
   font-weight: 500;
 }
-/* ===== 行情區：明確指定寬度與高度 ===== */
+/* ===== 行情區：由 JavaScript 自動配置位置與高度 ===== */
 .markets {
   position: absolute;
-  top: 680px;
   left: 42px;
   width: 988px;
-  height: 755px;
   display: table;
   table-layout: fixed;
   border-top: 8px solid #000;
@@ -183,7 +182,7 @@ html, body {
     <div id="date">正在讀取日期…</div>
     <div id="clock">--:--:--</div>
   </div>
-  <div class="weather">
+  <div class="weather" id="weather">
     <div class="weatherhead">天氣 WEATHER</div>
     <div class="weathergrid">
       <div class="weathermain">
@@ -197,7 +196,7 @@ html, body {
       </div>
     </div>
   </div>
-  <div class="markets">
+  <div class="markets" id="markets">
     <div class="market">
       <div class="asset">BTC / 比特幣</div>
       <div class="price" id="btc">載入中</div>
@@ -240,6 +239,7 @@ html, body {
 (function () {
   var previousGoldPrice = null;
   var previousGoldTime = null;
+  var weatherBaseHeight = null;
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
   }
@@ -258,6 +258,34 @@ html, body {
       (twDate.getMonth() + 1) + "月" +
       twDate.getDate() + "日 星期" +
       days[twDate.getDay()];
+  }
+  /* ===== 天氣高度增加 20%，行情區接續排列 ===== */
+  function layoutPage() {
+    var page = document.querySelector(".page");
+    var weather = document.getElementById("weather");
+    var markets = document.getElementById("markets");
+    if (!page || !weather || !markets) {
+      return;
+    }
+    /* 先還原自然高度，避免重複放大 */
+    weather.style.height = "auto";
+    var naturalHeight = weather.offsetHeight;
+    if (!naturalHeight || naturalHeight < 1) {
+      return;
+    }
+    if (weatherBaseHeight === null) {
+      weatherBaseHeight = naturalHeight;
+    }
+    /* 天氣區整體高度為原本自然高度的 1.2 倍 */
+    weather.style.height = Math.round(weatherBaseHeight * 1.2) + "px";
+    /* 行情區接在天氣區之後，不再使用固定 top: 680px */
+    var topPosition =
+      weather.offsetTop + weather.offsetHeight + 12;
+    markets.style.top = topPosition + "px";
+    /* 行情區延伸至頁面內側底部 */
+    var bottomSpace = 25;
+    markets.style.height =
+      Math.max(100, page.clientHeight - topPosition - bottomSpace) + "px";
   }
   /* ===== API 請求 ===== */
   function xhr(url, callback) {
@@ -371,6 +399,7 @@ html, body {
         data.daily.precipitation_probability_max[0] + "%";
       document.getElementById("wind").innerHTML =
         "風速：" + Math.round(c.wind_speed_10m) + " km/h";
+      layoutPage();
     });
   }
   /* ===== BTC 與 ETH ===== */
@@ -462,16 +491,18 @@ html, body {
       } catch (e) {}
     });
   }
-  /* ===== 定時更新 ===== */
-  function refreshAll() {
+  /* ===== 啟動 ===== */
+  updateClock();
+  setInterval(updateClock, 1000);
+  layoutPage();
+  loadWeather();
+  loadCrypto();
+  loadGold();
+  setInterval(function () {
     loadWeather();
     loadCrypto();
     loadGold();
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
-  refreshAll();
-  setInterval(refreshAll, 900000);
+  }, 900000);
 }());
 </script>
 </body>
