@@ -26,7 +26,7 @@ html, body {
   padding: 25px 42px;
   overflow: hidden;
 }
-/* ===== 日期與大時鐘 ===== */
+/* ===== 日期與時鐘 ===== */
 .top {
   width: 100%;
   text-align: center;
@@ -53,7 +53,7 @@ html, body {
   white-space: nowrap;
   letter-spacing: -7px;
 }
-/* ===== 天氣區 ===== */
+/* ===== 天氣 ===== */
 .weather {
   border-bottom: 6px solid #000;
   padding: 17px 0 20px;
@@ -64,13 +64,6 @@ html, body {
   font-weight: bold;
   margin-bottom: 12px;
   letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.weatherhead .mini-icon {
-  font-size: 40px;
-  line-height: 1;
 }
 .weathergrid {
   display: table;
@@ -94,15 +87,14 @@ html, body {
 .temperature-row {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 10px;
 }
 #weathericon {
-  width: 105px;
-  min-width: 105px;
+  width: 90px;
+  min-width: 90px;
   text-align: center;
-  font-size: 90px;
+  font-size: 78px;
   line-height: 1;
-  font-weight: bold;
 }
 #temp {
   font-size: 110px;
@@ -123,16 +115,13 @@ html, body {
   font-weight: 500;
 }
 .weather-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   white-space: nowrap;
 }
-.weather-line .line-icon {
+.line-icon {
   display: inline-block;
-  width: 38px;
+  width: 42px;
   text-align: center;
-  font-size: 31px;
+  font-size: 30px;
   font-weight: bold;
 }
 /* ===== 行情區 ===== */
@@ -147,7 +136,6 @@ html, body {
 .market {
   display: table-cell;
   width: 33.333%;
-  height: 100%;
   padding: 24px 17px 20px;
   vertical-align: top;
 }
@@ -160,37 +148,58 @@ html, body {
 .market + .market {
   border-left: 4px solid #000;
 }
+/* 資產標題與 LOGO */
 .asset {
-  font-size: 33px;
+  font-size: 31px;
   font-weight: bold;
   border-bottom: 4px solid #000;
   padding-bottom: 14px;
   white-space: nowrap;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
-.asset-icon {
-  font-size: 35px;
-  line-height: 1;
-  display: inline-block;
-  min-width: 35px;
-  text-align: center;
+.asset-logo {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.asset-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* 價格與漲跌表情 */
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  min-height: 82px;
 }
 .price {
   font-size: 43px;
   font-weight: bold;
-  margin-top: 30px;
-  overflow-wrap: anywhere;
   line-height: 1.2;
   letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.mood {
+  font-size: 38px;
+  line-height: 1;
+  min-width: 40px;
+  text-align: center;
 }
 .change-wrapper {
-  margin-top: 25px;
-  min-height: 65px;
+  margin-top: 22px;
+  min-height: 58px;
 }
 .change {
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 900;
   display: inline-block;
   max-width: 100%;
@@ -202,32 +211,11 @@ html, body {
   padding: 8px 10px;
   letter-spacing: -0.5px;
 }
-/* 漲跌方向符號 */
-.change::before {
-  content: "";
-}
-.market-divider {
-  border-top: 3px solid #000;
-  margin-top: 28px;
-}
-/* ===== 頁面底部資訊 ===== */
-.footer {
-  position: absolute;
-  bottom: 28px;
-  left: 42px;
-  width: 988px;
-  border-top: 3px solid #000;
-  padding-top: 12px;
-  text-align: center;
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
+/* 價格下方不再放來源、重複說明或分隔線 */
 </style>
 </head>
 <body>
 <div class="page">
-  <!-- 日期與時間 -->
   <div class="top">
     <div class="eyebrow">台北｜電子紙資訊看板</div>
     <div id="date">正在讀取日期…</div>
@@ -235,10 +223,7 @@ html, body {
   </div>
   <!-- 天氣 -->
   <div class="weather" id="weather">
-    <div class="weatherhead">
-      <span class="mini-icon">☀</span>
-      <span>天氣 WEATHER</span>
-    </div>
+    <div class="weatherhead">☀ 天氣 WEATHER</div>
     <div class="weathergrid">
       <div class="weathermain">
         <div class="temperature-row">
@@ -249,57 +234,90 @@ html, body {
       </div>
       <div class="weatherextra small">
         <div class="weather-line">
-          <span class="line-icon">↕</span>
-          <span id="range">今日高低溫：-- / --°C</span>
+          <span class="line-icon">↕</span><span id="range">今日高低溫：-- / --°C</span>
         </div>
         <div class="weather-line">
-          <span class="line-icon">☂</span>
-          <span id="rain">降雨機率：--%</span>
+          <span class="line-icon">☂</span><span id="rain">降雨機率：--%</span>
         </div>
         <div class="weather-line">
-          <span class="line-icon">≋</span>
-          <span id="wind">風速：-- km/h</span>
+          <span class="line-icon">≋</span><span id="wind">風速：-- km/h</span>
         </div>
       </div>
     </div>
   </div>
-  <!-- 行情：刪除價格下方的來源與重複說明 -->
+  <!-- 行情 -->
   <div class="markets" id="markets">
+    <!-- BTC -->
     <div class="market">
       <div class="asset">
-        <span class="asset-icon">₿</span>
+        <span class="asset-logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" fill="#fff" stroke="#000" stroke-width="4"/>
+            <text x="32" y="44" text-anchor="middle"
+              font-size="39" font-weight="bold" fill="#000">₿</text>
+          </svg>
+        </span>
         <span>BTC 比特幣</span>
       </div>
-      <div class="price" id="btc">載入中</div>
+      <div class="price-row">
+        <div class="price" id="btc">載入中</div>
+        <div class="mood" id="btcmood">😐</div>
+      </div>
       <div class="change-wrapper">
         <span class="change" id="btcchange">載入中</span>
       </div>
-      <div class="market-divider"></div>
     </div>
+    <!-- ETH -->
     <div class="market">
       <div class="asset">
-        <span class="asset-icon">◆</span>
+        <span class="asset-logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 8,34 32,47 56,34"
+              fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="32,52 8,38 32,62 56,38"
+              fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="32,8 32,41 51,33"
+              fill="#000"/>
+            <polygon points="32,8 13,33 32,41"
+              fill="#fff" stroke="#000" stroke-width="1"/>
+          </svg>
+        </span>
         <span>ETH 以太幣</span>
       </div>
-      <div class="price" id="eth">載入中</div>
+      <div class="price-row">
+        <div class="price" id="eth">載入中</div>
+        <div class="mood" id="ethmood">😐</div>
+      </div>
       <div class="change-wrapper">
         <span class="change" id="ethchange">載入中</span>
       </div>
-      <div class="market-divider"></div>
     </div>
+    <!-- 黃金 -->
     <div class="market">
       <div class="asset">
-        <span class="asset-icon">★</span>
+        <span class="asset-logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 25 L18 9 L47 9 L57 25 Z"
+              fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M8 25 L57 25 L62 51 L3 51 Z"
+              fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M18 9 L24 25 M47 9 L41 25"
+              fill="none" stroke="#000" stroke-width="2"/>
+            <path d="M16 33 L48 33 M13 42 L51 42"
+              fill="none" stroke="#000" stroke-width="2"/>
+          </svg>
+        </span>
         <span>黃金 GOLD</span>
       </div>
-      <div class="price" id="gold">載入中</div>
+      <div class="price-row">
+        <div class="price" id="gold">載入中</div>
+        <div class="mood" id="goldmood">😐</div>
+      </div>
       <div class="change-wrapper">
         <span class="change" id="goldchange">累積觀察中</span>
       </div>
-      <div class="market-divider"></div>
     </div>
   </div>
-  <div class="footer">TAIPEI · WEATHER · MARKET</div>
 </div>
 <script type="text/javascript">
 (function () {
@@ -309,7 +327,7 @@ html, body {
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
   }
-  /* ===== 台灣時間 ===== */
+  /* 台灣時間 */
   function updateClock() {
     var d = new Date();
     var utc = d.getTime() + d.getTimezoneOffset() * 60000;
@@ -325,12 +343,11 @@ html, body {
       twDate.getDate() + "日 星期" +
       days[twDate.getDay()];
   }
-  /* ===== 版面自動配置 ===== */
+  /* 自動配置行情位置與高度 */
   function layoutPage() {
     var page = document.querySelector(".page");
     var weather = document.getElementById("weather");
     var markets = document.getElementById("markets");
-    var footer = document.querySelector(".footer");
     if (!page || !weather || !markets) {
       return;
     }
@@ -347,17 +364,10 @@ html, body {
     var topPosition =
       weather.offsetTop + weather.offsetHeight + 12;
     markets.style.top = topPosition + "px";
-    var footerSpace = footer ? footer.offsetHeight + 18 : 30;
-    var bottomSpace = 25;
-    markets.style.height = Math.max(
-      100,
-      page.clientHeight - topPosition - bottomSpace
-    ) + "px";
-    if (footer) {
-      footer.style.bottom = "28px";
-    }
+    markets.style.height =
+      Math.max(100, page.clientHeight - topPosition - 25) + "px";
   }
-  /* ===== API 請求 ===== */
+  /* API 請求 */
   function xhr(url, callback) {
     var req = new XMLHttpRequest();
     req.open("GET", url, true);
@@ -383,101 +393,76 @@ html, body {
     };
     req.send(null);
   }
-  /* ===== 格式化價格 ===== */
+  /* 千分位格式：相容舊版瀏覽器 */
+  function addCommas(n) {
+    var s = String(n);
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
   function fmtGold(n) {
     n = Number(n);
     if (!isFinite(n)) {
       return "--";
     }
     var fixed = (Math.floor(n * 100) / 100).toFixed(2);
-    var parts = fixed.split(".");
-    parts[0] = parts[0].replace(
-      /\B(?=(\d{3})+(?!\d))/g,
-      ","
-    );
-    return parts.join(".");
+    return addCommas(fixed);
   }
   function fmtCrypto(n) {
     n = Number(n);
     if (!isFinite(n)) {
       return "--";
     }
-    return Math.round(n).toLocaleString("en-US");
+    return addCommas(String(Math.round(n)));
   }
-  /* ===== 漲跌幅 ===== */
-  function setChange(id, value) {
+  /* 漲跌幅與表情 */
+  function setChange(id, moodId, value) {
     var el = document.getElementById(id);
+    var mood = document.getElementById(moodId);
     if (value === null ||
         typeof value === "undefined" ||
-        value === "") {
+        value === "" ||
+        !isFinite(Number(value))) {
       el.innerHTML = "暫無資料";
+      mood.innerHTML = "😐";
       return;
     }
     value = Number(value);
-    if (!isFinite(value)) {
-      el.innerHTML = "暫無資料";
-      return;
-    }
     var sign = value > 0 ? "+" : "";
     el.innerHTML =
       sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
+    if (value > 0) {
+      mood.innerHTML = "🙂";
+    } else if (value < 0) {
+      mood.innerHTML = "😢";
+    } else {
+      mood.innerHTML = "😐";
+    }
   }
-  /* ===== 天氣圖示 ===== */
+  /* 天氣圖示 */
   function weatherSymbol(code) {
-    if (code === 0) {
-      return "☀";
-    }
-    if (code === 1 || code === 2) {
-      return "◐";
-    }
-    if (code === 3) {
-      return "☁";
-    }
-    if (code >= 45 && code <= 48) {
-      return "≋";
-    }
-    if (code >= 51 && code <= 67) {
-      return "☂";
-    }
-    if (code >= 71 && code <= 77) {
-      return "❄";
-    }
-    if (code >= 80 && code <= 82) {
-      return "☂";
-    }
-    if (code >= 95) {
-      return "⚡";
-    }
+    if (code === 0) return "☀";
+    if (code === 1 || code === 2) return "◐";
+    if (code === 3) return "☁";
+    if (code >= 45 && code <= 48) return "≋";
+    if (code >= 51 && code <= 67) return "☂";
+    if (code >= 71 && code <= 77) return "❄";
+    if (code >= 80 && code <= 82) return "☂";
+    if (code >= 95) return "⚡";
     return "☁";
   }
   function weatherDescription(code) {
-    if (code === 0) {
-      return "晴朗";
-    }
-    if (code === 1 || code === 2) {
-      return "晴時多雲";
-    }
-    if (code === 3) {
-      return "陰天";
-    }
-    if (code >= 45 && code <= 48) {
-      return "有霧";
-    }
-    if (code >= 51 && code <= 67) {
-      return "毛毛雨／雨";
-    }
-    if (code >= 71 && code <= 77) {
-      return "降雪";
-    }
-    if (code >= 80 && code <= 82) {
-      return "陣雨";
-    }
-    if (code >= 95) {
-      return "雷雨";
-    }
+    if (code === 0) return "晴朗";
+    if (code === 1 || code === 2) return "晴時多雲";
+    if (code === 3) return "陰天";
+    if (code >= 45 && code <= 48) return "有霧";
+    if (code >= 51 && code <= 67) return "毛毛雨／雨";
+    if (code >= 71 && code <= 77) return "降雪";
+    if (code >= 80 && code <= 82) return "陣雨";
+    if (code >= 95) return "雷雨";
     return "多雲";
   }
-  /* ===== 天氣資料 ===== */
+  /* 天氣資料 */
   function loadWeather() {
     var url =
       "https://api.open-meteo.com/v1/forecast" +
@@ -513,7 +498,7 @@ html, body {
       layoutPage();
     });
   }
-  /* ===== BTC 與 ETH ===== */
+  /* BTC 與 ETH */
   function loadCrypto() {
     var url =
       "https://api.coingecko.com/api/v3/simple/price" +
@@ -523,19 +508,19 @@ html, body {
       if (err || !data || !data.bitcoin || !data.ethereum) {
         document.getElementById("btc").innerHTML = "暫無資料";
         document.getElementById("eth").innerHTML = "暫無資料";
-        setChange("btcchange", null);
-        setChange("ethchange", null);
+        setChange("btcchange", "btcmood", null);
+        setChange("ethchange", "ethmood", null);
         return;
       }
       document.getElementById("btc").innerHTML =
         "$" + fmtCrypto(data.bitcoin.usd);
       document.getElementById("eth").innerHTML =
         "$" + fmtCrypto(data.ethereum.usd);
-      setChange("btcchange", data.bitcoin.usd_24h_change);
-      setChange("ethchange", data.ethereum.usd_24h_change);
+      setChange("btcchange", "btcmood", data.bitcoin.usd_24h_change);
+      setChange("ethchange", "ethmood", data.ethereum.usd_24h_change);
     });
   }
-  /* ===== 黃金：記錄前次價格比較漲跌 ===== */
+  /* 黃金：比較前次成功取得的價格 */
   function loadGold() {
     xhr("https://api.gold-api.com/price/XAU", function (err, data) {
       if (err || !data || typeof data.price === "undefined") {
@@ -565,10 +550,11 @@ html, body {
       }
       if (oldPrice !== null && isFinite(oldPrice) && oldPrice > 0) {
         var percent = (price - oldPrice) / oldPrice * 100;
-        setChange("goldchange", percent);
+        setChange("goldchange", "goldmood", percent);
       } else {
         document.getElementById("goldchange").innerHTML =
           "累積觀察中";
+        document.getElementById("goldmood").innerHTML = "😐";
       }
       previousGoldPrice = price;
       previousGoldTime = new Date().getTime();
@@ -581,7 +567,7 @@ html, body {
       } catch (e) {}
     });
   }
-  /* ===== 啟動與定時更新 ===== */
+  /* 啟動 */
   updateClock();
   setInterval(updateClock, 1000);
   layoutPage();
