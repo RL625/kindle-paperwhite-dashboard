@@ -35,8 +35,8 @@
     display: table-cell;
     vertical-align: middle;
   }
-  .datebox { width: 52%; }
-  .clockbox { width: 48%; text-align: right; }
+  .datebox { width: 48%; }
+  .clockbox { width: 52%; text-align: right; }
   .eyebrow {
     font-size: 36px;
     font-weight: bold;
@@ -48,7 +48,7 @@
     margin-top: 18px;
   }
   #clock {
-    font-size: 130px;
+    font-size: 115px;
     line-height: 0.95;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
@@ -147,7 +147,7 @@
       <div class="eyebrow">台北｜電子紙資訊看板</div>
       <div id="date">正在讀取日期…</div>
     </div>
-    <div class="clockbox"><div id="clock">--:--</div></div>
+    <div class="clockbox"><div id="clock">--:--:--</div></div>
   </div>
 
   <div class="weather">
@@ -196,7 +196,8 @@
     var twDate = new Date(utc + (3600000 * 8));
     
     var days = ["日","一","二","三","四","五","六"];
-    document.getElementById("clock").innerHTML = pad(twDate.getHours()) + ":" + pad(twDate.getMinutes());
+    // 加上秒數顯示
+    document.getElementById("clock").innerHTML = pad(twDate.getHours()) + ":" + pad(twDate.getMinutes()) + ":" + pad(twDate.getSeconds());
     document.getElementById("date").innerHTML = twDate.getFullYear() + "年" + (twDate.getMonth()+1) + "月" + twDate.getDate() + "日 星期" + days[twDate.getDay()];
   }
   function xhr(url, callback) {
@@ -270,8 +271,8 @@
       }
       document.getElementById("gold").innerHTML = "$" + fmt(data.price, 0);
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
-      if (typeof <unsafe_url>data.ch</unsafe_url> !== "undefined" && typeof data.chp !== "undefined") {
-        document.getElementById("goldchange").innerHTML = "變動：" + <unsafe_url>data.ch</unsafe_url> + "（" + data.chp + "%）";
+      if (typeof data.ch !== "undefined" && typeof data.chp !== "undefined") {
+        document.getElementById("goldchange").innerHTML = "變動：" + data.ch + "（" + data.chp + "%）";
       } else {
         document.getElementById("goldchange").innerHTML = "國際現貨參考價";
       }
@@ -283,7 +284,8 @@
     loadGold();
   }
   updateClock();
-  setInterval(updateClock, 30000);
+  // 改為每 1 秒 (1000ms) 更新一次時間
+  setInterval(updateClock, 1000);
   refreshAll();
   setInterval(refreshAll, 900000);
 }());
