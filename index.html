@@ -106,7 +106,7 @@
   .market {
     display: table-cell;
     width: 33.33%;
-    padding: 15px 20px;
+    padding: 15px 18px;
     vertical-align: top;
   }
   .market:first-child { padding-left: 0; }
@@ -126,18 +126,23 @@
     margin-top: 30px;
     overflow-wrap: break-word;
   }
-  /* 漲跌幅白底黑字黑框設計 */
+  
+  /* Apple 風格的漲跌幅膠囊標籤 */
+  .change-wrapper {
+    margin-top: 20px;
+  }
   .change {
     font-size: 26px;
-    font-weight: bold;
-    margin-top: 20px;
+    font-weight: 700;
+    display: inline-block;
     background: #fff;
     color: #000;
-    border: 4px solid #000;
-    padding: 8px 6px;
-    text-align: center;
-    display: block;
+    border: 3px solid #000;
+    border-radius: 12px;
+    padding: 6px 16px;
+    letter-spacing: -0.5px;
   }
+  
   .sub {
     font-size: 24px;
     line-height: 1.5;
@@ -175,19 +180,25 @@
     <div class="market">
       <div class="asset">BTC / 比特幣</div>
       <div class="price" id="btc">載入中</div>
-      <div class="change" id="btcchange">24 小時：--</div>
+      <div class="change-wrapper">
+        <span class="change" id="btcchange">--</span>
+      </div>
       <div class="sub" id="btctime">來源：CoinGecko</div>
     </div>
     <div class="market">
       <div class="asset">ETH / 以太幣</div>
       <div class="price" id="eth">載入中</div>
-      <div class="change" id="ethchange">24 小時：--</div>
+      <div class="change-wrapper">
+        <span class="change" id="ethchange">--</span>
+      </div>
       <div class="sub" id="ethtime">來源：CoinGecko</div>
     </div>
     <div class="market">
       <div class="asset">黃金 GOLD</div>
       <div class="price" id="gold">載入中</div>
-      <div class="change" id="goldchange">國際現貨報價</div>
+      <div class="change-wrapper">
+        <span class="change" id="goldchange">--</span>
+      </div>
       <div class="sub" id="goldnote">USD / troy oz</div>
     </div>
   </div>
@@ -225,7 +236,7 @@
   function setChange(id, value) {
     var el = document.getElementById(id);
     if (typeof value !== "number") { el.innerHTML = "暫無資料"; return; }
-    el.innerHTML = "24h: " + (value > 0 ? "+" : "") + value.toFixed(2) + "%";
+    el.innerHTML = (value > 0 ? "+" : "") + value.toFixed(2) + "%";
   }
   function loadWeather() {
     var url = "https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1";
@@ -253,4 +264,46 @@
     });
   }
   function loadCrypto() {
-    xhr("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum&vs_currencies=usd&include_24hr_change=true", function (err, data)
+    xhr("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum&vs_currencies=usd&include_24hr_change=true", function (err, data) {
+      if (err || !data || !data.bitcoin || !data.ethereum) {
+        document.getElementById("btc").innerHTML = "暫無資料";
+        document.getElementById("eth").innerHTML = "暫無資料";
+        return;
+      }
+      document.getElementById("btc").innerHTML = "$" + fmt(data.bitcoin.usd, 0);
+      document.getElementById("eth").innerHTML = "$" + fmt(data.ethereum.usd, 0);
+      setChange("btcchange", data.bitcoin.usd_24h_change);
+      setChange("ethchange", data.ethereum.usd_24h_change);
+    });
+  }
+  function loadGold() {
+    xhr("https://api.gold-api.com/price/XAU", function (err, data) {
+      if (err || !data || typeof data.price !== "number") {
+        document.getElementById("gold").innerHTML = "暫無資料";
+        document.getElementById("goldnote").innerHTML = "國際金價 API 連線失敗";
+        return;
+      }
+      // 保留小數點後兩位
+      document.getElementById("gold").innerHTML = "$" + fmt(data.price, 2);
+      document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
+      if (typeof data.chp !== "undefined") {
+        var el = document.getElementById("goldchange");
+        el.innerHTML = (data.chp > 0 ? "+" : "") + data.chp.toFixed(2) + "%";
+      } else {
+        document.getElementById("goldchange").innerHTML = "--";
+      }
+    });
+  }
+  function refreshAll() {
+    loadWeather();
+    loadCrypto();
+    loadGold();
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+  refreshAll();
+  setInterval(refreshAll, 900000);
+}());
+</script>
+</body>
+</html>
