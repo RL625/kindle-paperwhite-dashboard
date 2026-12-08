@@ -117,6 +117,27 @@
     border-bottom: 4px solid #000;
     padding-bottom: 18px;
   }
+  /* 幣種圖示 */
+  .icon {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    margin-right: 6px;
+    border-radius: 18px;
+    background: #000;
+    color: #fff;
+    font-size: 26px;
+    text-align: center;
+    vertical-align: 3px;
+  }
+  /* 舒適度表情 */
+  #comfort {
+    font-size: 80px;
+    line-height: 1;
+    margin-left: 20px;
+    vertical-align: middle;
+  }
   .price {
     font-size: 48px;
     font-weight: bold;
@@ -173,7 +194,7 @@
   </div>
   <div class="markets">
     <div class="market">
-      <div class="asset">BTC / 比特幣</div>
+      <div class="asset"><span class="icon">₿</span>BTC / 比特幣</div>
       <div class="price" id="btc">載入中</div>
       <div class="change-wrapper">
         <span class="change" id="btcchange">--</span>
@@ -181,7 +202,7 @@
       <div class="sub" id="btctime">來源：CoinGecko</div>
     </div>
     <div class="market">
-      <div class="asset">ETH / 以太幣</div>
+      <div class="asset"><span class="icon">Ξ</span>ETH / 以太幣</div>
       <div class="price" id="eth">載入中</div>
       <div class="change-wrapper">
         <span class="change" id="ethchange">--</span>
@@ -189,7 +210,7 @@
       <div class="sub" id="ethtime">來源：CoinGecko</div>
     </div>
     <div class="market">
-      <div class="asset">GOLD / 黃金</div>
+      <div class="asset"><span class="icon">Au</span>GOLD / 黃金</div>
       <div class="price" id="gold">載入中</div>
       <div class="change-wrapper">
         <span class="change" id="goldchange">--</span>
@@ -246,6 +267,14 @@
     var sign = value > 0 ? "+" : "";
     el.innerHTML = sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
   }
+  // 依體感溫度回傳舒適度表情
+  function comfortFace(t) {
+    if (t < 15) return "😖";  // 寒冷
+    if (t < 20) return "😐";  // 偏涼
+    if (t < 27) return "😊";  // 舒適
+    if (t < 32) return "😅";  // 偏熱
+    return "😫";              // 酷熱
+  }
   function loadWeather() {
     var url = "https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1";
     xhr(url, function (err, data) {
@@ -264,7 +293,7 @@
       else if (code >= 71 && code <= 77) desc = "降雪";
       else if (code >= 80 && code <= 82) desc = "陣雨";
       else if (code >= 95) desc = "雷雨";
-      document.getElementById("temp").innerHTML = Math.round(c.temperature_2m) + "°C";
+      document.getElementById("temp").innerHTML = Math.round(c.temperature_2m) + "°C<span id=\"comfort\">" + comfortFace(c.apparent_temperature) + "</span>";
       document.getElementById("condition").innerHTML = desc + "｜體感 " + Math.round(c.apparent_temperature) + "°C";
       document.getElementById("range").innerHTML = "今日高低溫：" + Math.round(data.daily.temperature_2m_max[0]) + " / " + Math.round(data.daily.temperature_2m_min[0]) + "°C";
       document.getElementById("rain").innerHTML = "降雨機率：" + data.daily.precipitation_probability_max[0] + "%";
