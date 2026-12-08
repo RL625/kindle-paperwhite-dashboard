@@ -129,22 +129,22 @@
     margin-top: 20px;
   }
   .change {
-    font-size: 28px;
+    font-size: 32px;
+    line-height: 36px;
     font-weight: 900;
     display: inline-block;
     background: #000;
     color: #fff;
     border: 3px solid #000;
     border-radius: 10px;
-    padding: 8px 12px;
+    padding: 6px 10px;
     letter-spacing: -0.5px;
-    box-shadow: 4px 4px 0px #666; /* 增加立體顯眼度 */
   }
   .sub {
     font-size: 24px;
     line-height: 1.5;
     margin-top: 20px;
-    color: #333;
+    color: #000;
   }
 </style>
 </head>
@@ -209,6 +209,14 @@
     document.getElementById("clock").innerHTML = pad(twDate.getHours()) + ":" + pad(twDate.getMinutes()) + ":" + pad(twDate.getSeconds());
     document.getElementById("date").innerHTML = twDate.getFullYear() + "年" + (twDate.getMonth()+1) + "月" + twDate.getDate() + "日<br>星期" + days[twDate.getDay()];
   }
+  var cryptoLoaded = false;
+  var goldLoaded = false;
+  // 台灣時間「更新 時:分」
+  function updatedText() {
+    var d = new Date();
+    var tw = new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 3600000 * 8);
+    return "更新 " + pad(tw.getHours()) + ":" + pad(tw.getMinutes());
+  }
   function xhr(url, callback) {
     var req = new XMLHttpRequest();
     req.open("GET", url, true);
@@ -242,9 +250,10 @@
       el.innerHTML = "暫無資料";
       return;
     }
-    // 保留小數點後 2 位，不顯示 24h 標示
-    var sign = value > 0 ? "+" : "";
-    el.innerHTML = sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
+    // 以 ▲▼ 表示漲跌，保留小數點後 2 位
+    var v = Math.floor(value * 100) / 100;
+    var arrow = v > 0 ? "▲ " : (v < 0 ? "▼ " : "");
+    el.innerHTML = arrow + Math.abs(v).toFixed(2) + "%";
   }
   function loadWeather() {
     var url = "https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1";
@@ -274,12 +283,18 @@
   function loadCrypto() {
     xhr("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum%2Cpax-gold&vs_currencies=usd&include_24hr_change=true", function (err, data) {
       if (err || !data || !data.bitcoin || !data.ethereum) {
-        document.getElementById("btc").innerHTML = "暫無資料";
-        document.getElementById("eth").innerHTML = "暫無資料";
+        // 抓取失敗時保留上次價格與更新時間
+        if (!cryptoLoaded) {
+          document.getElementById("btc").innerHTML = "暫無資料";
+          document.getElementById("eth").innerHTML = "暫無資料";
+        }
         return;
       }
       document.getElementById("btc").innerHTML = "$" + fmtCrypto(data.bitcoin.usd);
       document.getElementById("eth").innerHTML = "$" + fmtCrypto(data.ethereum.usd);
+      cryptoLoaded = true;
+      document.getElementById("btctime").innerHTML = updatedText();
+      document.getElementById("ethtime").innerHTML = updatedText();
       setChange("btcchange", data.bitcoin.usd_24h_change);
       setChange("ethchange", data.ethereum.usd_24h_change);
       // 黃金 24 小時漲跌幅（以 PAX Gold 代幣估算）
@@ -289,13 +304,16 @@
   function loadGold() {
     xhr("https://api.gold-api.com/price/XAU", function (err, data) {
       if (err || !data || typeof data.price !== "number") {
-        document.getElementById("gold").innerHTML = "暫無資料";
-        document.getElementById("goldnote").innerHTML = "API 連線失敗";
+        if (!goldLoaded) {
+          document.getElementById("gold").innerHTML = "暫無資料";
+          document.getElementById("goldnote").innerHTML = "API 連線失敗";
+        }
         return;
       }
       // 黃金價格小數點後兩位
       document.getElementById("gold").innerHTML = "$" + fmtGold(data.price);
-      document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
+      goldLoaded = true;
+      document.getElementById("goldnote").innerHTML = updatedText();
     });
   }
   function refreshAll() {
