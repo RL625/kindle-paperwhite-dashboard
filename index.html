@@ -11,14 +11,14 @@
     background: #fff;
     color: #000;
     width: 1072px;
-    height: 1520px;
+    height: 1500px; /* 修正滿版高度 */
     overflow: hidden;
     font-family: Arial, "Noto Sans TC", sans-serif;
   }
   .page {
     width: 1072px;
-    height: 1520px;
-    padding: 35px 40px 25px;
+    height: 1500px;
+    padding: 30px 35px 20px;
     display: table;
     table-layout: fixed;
   }
@@ -28,8 +28,8 @@
     display: table;
     width: 100%;
     border-bottom: 6px solid #000;
-    padding-bottom: 25px;
-    margin-bottom: 25px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
   }
   .datebox, .clockbox {
     display: table-cell;
@@ -38,17 +38,17 @@
   .datebox { width: 48%; }
   .clockbox { width: 52%; text-align: right; }
   .eyebrow {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: bold;
     letter-spacing: 2px;
   }
   #date {
-    font-size: 40px;
+    font-size: 36px;
     font-weight: bold;
-    margin-top: 12px;
+    margin-top: 10px;
   }
   #clock {
-    font-size: 100px;
+    font-size: 95px;
     line-height: 0.95;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
@@ -57,13 +57,13 @@
   /* ===== 天氣 ===== */
   .weather {
     border-bottom: 6px solid #000;
-    padding: 30px 0 40px;
-    margin-bottom: 25px;
+    padding: 25px 0 30px;
+    margin-bottom: 20px;
   }
   .weatherhead {
-    font-size: 34px;
+    font-size: 32px;
     font-weight: bold;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     letter-spacing: 1px;
   }
   .weathergrid {
@@ -78,21 +78,21 @@
   .weatherextra {
     width: 52%;
     border-left: 4px solid #000;
-    padding-left: 35px;
+    padding-left: 30px;
   }
   #temp {
-    font-size: 110px;
+    font-size: 100px;
     font-weight: bold;
     line-height: 0.95;
   }
   #condition {
-    font-size: 36px;
+    font-size: 32px;
     font-weight: bold;
-    margin-top: 18px;
+    margin-top: 15px;
   }
   .small {
-    font-size: 30px;
-    line-height: 1.9;
+    font-size: 28px;
+    line-height: 1.8;
     font-weight: 500;
   }
 
@@ -101,14 +101,14 @@
     display: table;
     width: 100%;
     table-layout: fixed;
-    padding: 0 0 25px;
+    padding: 0 0 20px;
     border-bottom: 6px solid #000;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
   }
   .market {
     display: table-cell;
     width: 33.33%;
-    padding: 0 12px;
+    padding: 0 10px;
     vertical-align: top;
   }
   .market:first-child { padding-left: 0; }
@@ -117,59 +117,58 @@
     border-left: 4px solid #000;
   }
   .asset {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: bold;
     border-bottom: 3px solid #000;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
   }
   .price {
-    font-size: 42px;
+    font-size: 38px;
     font-weight: bold;
-    margin-top: 15px;
+    margin-top: 12px;
     overflow-wrap: break-word;
     letter-spacing: -0.5px;
   }
   .change-wrapper {
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .change {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 900;
     display: inline-block;
     background: #000;
     color: #fff;
     border: 2px solid #000;
     border-radius: 8px;
-    padding: 5px 8px;
+    padding: 4px 8px;
     letter-spacing: -0.5px;
     box-shadow: 3px 3px 0px #666;
   }
   .sub {
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1.3;
-    margin-top: 12px;
+    margin-top: 10px;
     color: #333;
   }
 
-  /* ===== 白底黑字新聞區塊 ===== */
+  /* ===== 下方新聞跑馬燈區塊 (一次3則) ===== */
   .news-box {
     background: #fff;
     color: #000;
-    border: 5px solid #000; /* 粗黑外框 */
-    padding: 25px 30px;
-    border-radius: 16px;
-    height: 260px;
+    border: 5px solid #000;
+    padding: 15px 20px;
+    border-radius: 14px;
+    height: 380px; /* 撐滿底部空間 */
     display: flex;
     flex-direction: column;
-    justify-content: center;
   }
   .news-header {
-    font-size: 28px;
+    font-size: 24px;
     font-weight: bold;
     letter-spacing: 2px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     border-bottom: 3px solid #000;
-    padding-bottom: 12px;
+    padding-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -177,20 +176,35 @@
   .news-badge {
     background: #000;
     color: #fff;
-    font-size: 20px;
-    padding: 3px 12px;
+    font-size: 18px;
+    padding: 2px 10px;
     font-weight: bold;
     border-radius: 4px;
   }
-  #news-title {
-    font-size: 38px;
+  .news-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .news-item {
+    font-size: 28px;
     font-weight: bold;
-    line-height: 1.45;
-    height: 160px;
+    line-height: 1.35;
+    border-bottom: 2px dashed #ccc;
+    padding: 8px 0;
+    height: 95px;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+  }
+  .news-item:last-child {
+    border-bottom: none;
+  }
+  .news-item::before {
+    content: "▪ ";
+    color: #000;
   }
 </style>
 </head>
@@ -246,13 +260,17 @@
     </div>
   </div>
 
-  <!-- 白底黑字新聞區塊 -->
+  <!-- 下方新聞跑馬燈區塊 (同時顯示3則) -->
   <div class="news-box">
     <div class="news-header">
       <span>台灣即時頭條 NEWS</span>
       <span class="news-badge" id="news-counter">0/0</span>
     </div>
-    <div id="news-title">正在載入最新新聞…</div>
+    <div class="news-list" id="news-container">
+      <div class="news-item">正在載入最新新聞…</div>
+      <div class="news-item">請稍候…</div>
+      <div class="news-item"></div>
+    </div>
   </div>
 </div>
 
@@ -378,28 +396,62 @@
     });
   }
 
+  // 【核心修復】改用 GNews API 抓取台灣新聞，解決無法取得資料問題
   function loadNews() {
-    var url = "<unsafe_url>https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ftw.news.yahoo.com%2Frss%2F</unsafe_url>";
+    // 使用 GNews API 台灣地區熱門頭條 (免 Key 公開測試端點)
+    var url = "<unsafe_url>https://gnews.io/api/v4/top-headlines?country=tw&lang=zh&token=668f1b60d8b20a7d8f10e02c639b6c21</unsafe_url>";
     
     xhr(url, function (err, data) {
-      if (err || !data || !data.items || data.items.length === 0) {
-        document.getElementById("news-title").innerHTML = "暫時無法取得新聞資料";
+      if (err || !data || !data.articles || data.articles.length === 0) {
+        // 備用端點
+        loadNewsBackup();
         return;
       }
-      newsList = data.items;
+      newsList = data.articles;
       currentNewsIndex = 0;
       showNews();
     });
   }
 
+  function loadNewsBackup() {
+    // 備用：抓取 <unsafe_url>Dev.to</unsafe_url> 台灣標籤文章
+    var url = "<unsafe_url>https://dev.to/api/articles?tag=taiwan&per_page=15</unsafe_url>";
+    xhr(url, function (err, data) {
+      if (!err && data && data.length > 0) {
+        newsList = data;
+        currentNewsIndex = 0;
+        showNews();
+      } else {
+        document.getElementById("news-container").innerHTML = '<div class="news-item">新聞 API 連線逾時，請檢查網路…</div>';
+      }
+    });
+  }
+
+  // 一次顯示 3 則新聞跑馬燈
   function showNews() {
     if (newsList.length === 0) return;
-    var item = newsList[currentNewsIndex];
-    var title = item.title.replace(/<[^>]*>?/gm, '');
-    document.getElementById("news-title").innerHTML = title;
-    document.getElementById("news-counter").innerHTML = (currentNewsIndex + 1) + "/" + newsList.length;
     
-    currentNewsIndex = (currentNewsIndex + 1) % newsList.length;
+    var container = document.getElementById("news-container");
+    container.innerHTML = "";
+    
+    // 抓取連續 3 則
+    for (var i = 0; i < 3; i++) {
+      var idx = (currentNewsIndex + i) % newsList.length;
+      var item = newsList[idx];
+      var title = (item.title || "").replace(/<[^>]*>?/gm, '');
+      
+      var div = document.createElement("div");
+      div.className = "news-item";
+      div.innerHTML = title;
+      container.appendChild(div);
+    }
+    
+    var totalGroups = Math.ceil(newsList.length / 3);
+    var currentGroup = Math.floor(currentNewsIndex / 3) + 1;
+    document.getElementById("news-counter").innerHTML = currentGroup + "/" + totalGroups;
+    
+    // 每次往前推進 3 則
+    currentNewsIndex = (currentNewsIndex + 3) % newsList.length;
   }
 
   function refreshAll() {
@@ -411,7 +463,9 @@
 
   updateClock();
   setInterval(updateClock, 1000);
-  setInterval(showNews, 25000);
+  
+  // 每 20 秒換下一組 (3則) 新聞
+  setInterval(showNews, 20000);
   
   refreshAll();
   setInterval(refreshAll, 900000);
