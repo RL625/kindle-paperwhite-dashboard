@@ -12,7 +12,7 @@
     background: #fff;
     color: #000;
     width: 1072px;
-    height: 1520px; /* 強制滿版高度 */
+    height: 1520px;
     overflow: hidden;
     font-family: Arial, "Noto Sans TC", sans-serif;
   }
@@ -130,9 +130,7 @@
     overflow-wrap: break-word;
     letter-spacing: -0.5px;
   }
-  .change-wrapper {
-    margin-top: 12px;
-  }
+  .change-wrapper { margin-top: 12px; }
   .change {
     font-size: 28px;
     font-weight: 900;
@@ -152,7 +150,7 @@
     color: #333;
   }
 
-  /* ===== 下方新聞區塊 ===== */
+  /* ===== 下方新聞區塊：純文字新聞 ===== */
   .news-box {
     background: #fff;
     color: #000;
@@ -173,12 +171,24 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-shrink: 0;
   }
-  .news-frame {
-    width: 100%;
-    height: 100%;
-    border: none;
+  .news-content {
+    padding: 12px 20px;
     overflow: hidden;
+    flex: 1;
+  }
+  .news-item {
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.45;
+    padding: 7px 0;
+    border-bottom: 2px solid #999;
+    overflow-wrap: break-word;
+  }
+  .news-status {
+    font-size: 20px;
+    padding: 12px 0;
   }
 </style>
 </head>
@@ -189,7 +199,9 @@
       <div class="eyebrow">台北｜電子紙資訊看板</div>
       <div id="date">正在讀取日期…</div>
     </div>
-    <div class="clockbox"><div id="clock">--:--:--</div></div>
+    <div class="clockbox">
+      <div id="clock">--:--:--</div>
+    </div>
   </div>
 
   <div class="weather">
@@ -234,17 +246,15 @@
     </div>
   </div>
 
-  <!-- 新聞區塊：改用 Google 新聞台灣首頁 -->
+  <!-- 新聞區：不再用 iframe 開啟 Google 新聞 -->
   <div class="news-box">
     <div class="news-header">
       <span>台灣即時頭條 NEWS</span>
       <span>LIVE</span>
     </div>
-    <iframe
-      class="news-frame"
-      src="https://news.google.com/?hl=zh-TW&gl=TW&ceid=TW%3Azh-Hant"
-      scrolling="no">
-    </iframe>
+    <div class="news-content" id="newsContent">
+      <div class="news-status">正在讀取新聞…</div>
+    </div>
   </div>
 </div>
 
@@ -256,10 +266,9 @@
 
   function updateClock() {
     var d = new Date();
-    var utc = d.getTime() + (d.getTimezoneOffset() * 60000);
-    var twDate = new Date(utc + (3600000 * 8));
-
-    var days = ["日","一","二","三","四","五","六"];
+    var utc = d.getTime() + d.getTimezoneOffset() * 60000;
+    var twDate = new Date(utc + 3600000 * 8);
+    var days = ["日", "一", "二", "三", "四", "五", "六"];
 
     document.getElementById("clock").innerHTML =
       pad(twDate.getHours()) + ":" +
@@ -276,6 +285,7 @@
   function xhr(url, callback) {
     var req = new XMLHttpRequest();
     req.open("GET", url, true);
+    req.timeout = 15000;
 
     req.onreadystatechange = function () {
       if (req.readyState === 4) {
@@ -293,6 +303,10 @@
 
     req.onerror = function () {
       callback(new Error("network"), null);
+    };
+
+    req.ontimeout = function () {
+      callback(new Error("timeout"), null);
     };
 
     req.send(null);
@@ -322,15 +336,18 @@
     }
 
     var sign = value > 0 ? "+" : "";
-    el.innerHTML = sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
+    el.innerHTML =
+      sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
   }
 
   function loadWeather() {
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1";
+    var url =
+      "https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1";
 
     xhr(url, function (err, data) {
       if (err || !data || !data.current) {
-        document.getElementById("condition").innerHTML = "天氣資料暫時無法取得";
+        document.getElementById("condition").innerHTML =
+          "天氣資料暫時無法取得";
         return;
       }
 
@@ -351,7 +368,8 @@
         Math.round(c.temperature_2m) + "°C";
 
       document.getElementById("condition").innerHTML =
-        desc + "｜體感 " + Math.round(c.apparent_temperature) + "°C";
+        desc + "｜體感 " +
+        Math.round(c.apparent_temperature) + "°C";
 
       document.getElementById("range").innerHTML =
         "今日高低溫：" +
@@ -359,7 +377,8 @@
         Math.round(data.daily.temperature_2m_min[0]) + "°C";
 
       document.getElementById("rain").innerHTML =
-        "降雨機率：" + data.daily.precipitation_probability_max[0] + "%";
+        "降雨機率：" +
+        data.daily.precipitation_probability_max[0] + "%";
 
       document.getElementById("wind").innerHTML =
         "風速：" + Math.round(c.wind_speed_10m) + " km/h";
@@ -396,25 +415,20 @@
       }
 
       var currentPrice = data.price;
-
       document.getElementById("gold").innerHTML =
         "$" + fmtGold(currentPrice);
 
       if (typeof data.open_price === "number" && data.open_price > 0) {
         var changePct =
           ((currentPrice - data.open_price) / data.open_price) * 100;
-
         setChange("goldchange", changePct);
-
       } else if (typeof data.chp === "number") {
         setChange("goldchange", data.chp);
-
       } else {
         xhr("https://api.gold-api.com/stat", function (err2, stat) {
           if (!err2 && stat && typeof stat.open === "number") {
             var changePct2 =
               ((currentPrice - stat.open) / stat.open) * 100;
-
             setChange("goldchange", changePct2);
           } else {
             document.getElementById("goldchange").innerHTML = "--";
@@ -424,10 +438,57 @@
     });
   }
 
+  /*
+   * 新聞載入策略：
+   * 使用公開 RSS 轉換服務，將 Google 新聞 RSS 轉成 JSON。
+   * 如果服務無法使用，顯示明確錯誤，不影響其他看板功能。
+   */
+  function loadNews() {
+    var box = document.getElementById("newsContent");
+
+    var rss =
+      "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant";
+
+    var url =
+      "https://api.rss2json.com/v1/api.json?rss_url=" +
+      encodeURIComponent(rss);
+
+    xhr(url, function (err, data) {
+      if (err || !data || data.status !== "ok" ||
+          !data.items || !data.items.length) {
+        box.innerHTML =
+          '<div class="news-status">' +
+          "新聞暫時無法載入，請稍後重試。" +
+          "</div>";
+        return;
+      }
+
+      var html = "";
+      var count = Math.min(data.items.length, 7);
+
+      for (var i = 0; i < count; i++) {
+        var title = data.items[i].title || "";
+        title = title
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+        html += '<div class="news-item">' +
+          (i + 1) + ". " + title +
+          "</div>";
+      }
+
+      box.innerHTML = html;
+    });
+  }
+
   function refreshAll() {
     loadWeather();
     loadCrypto();
     loadGold();
+    loadNews();
   }
 
   updateClock();
