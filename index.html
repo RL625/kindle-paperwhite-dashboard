@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -235,7 +234,7 @@
   // BTC、ETH 價格加上千分位逗號
   function fmtCrypto(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
-    return Math.round(n).toLocaleString("en-US");
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
   function setChange(id, value) {
     var el = document.getElementById(id);
@@ -273,7 +272,7 @@
     });
   }
   function loadCrypto() {
-    xhr("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum&vs_currencies=usd&include_24hr_change=true", function (err, data) {
+    xhr("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum%2Cpax-gold&vs_currencies=usd&include_24hr_change=true", function (err, data) {
       if (err || !data || !data.bitcoin || !data.ethereum) {
         document.getElementById("btc").innerHTML = "暫無資料";
         document.getElementById("eth").innerHTML = "暫無資料";
@@ -283,6 +282,8 @@
       document.getElementById("eth").innerHTML = "$" + fmtCrypto(data.ethereum.usd);
       setChange("btcchange", data.bitcoin.usd_24h_change);
       setChange("ethchange", data.ethereum.usd_24h_change);
+      // 黃金 24 小時漲跌幅（以 PAX Gold 代幣估算）
+      setChange("goldchange", data["pax-gold"] && data["pax-gold"].usd_24h_change);
     });
   }
   function loadGold() {
@@ -295,12 +296,6 @@
       // 黃金價格小數點後兩位
       document.getElementById("gold").innerHTML = "$" + fmtGold(data.price);
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
-      // 黃金 24 小時漲跌幅
-      if (typeof data.chp !== "undefined") {
-        setChange("goldchange", data.chp);
-      } else {
-        document.getElementById("goldchange").innerHTML = "--";
-      }
     });
   }
   function refreshAll() {
