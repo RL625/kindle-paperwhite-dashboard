@@ -20,27 +20,19 @@
     font-family: Arial, "Noto Sans TC", sans-serif;
   }
   .page {
+    position: relative;
     width: 1072px;
     height: 1460px;
     padding: 25px 42px 25px;
     overflow: hidden;
   }
-  /* ===== 頂部：日期 + 放大的時間 ===== */
+  /* ===== 日期與超大時間 ===== */
   .top {
     width: 100%;
     text-align: center;
     border-bottom: 8px solid #000;
-    padding-bottom: 18px;
+    padding-bottom: 12px;
     margin-bottom: 12px;
-  }
-  .datebox {
-    width: 100%;
-    text-align: center;
-  }
-  .clockbox {
-    width: 100%;
-    text-align: center;
-    margin-top: 0;
   }
   .eyebrow {
     font-size: 28px;
@@ -54,18 +46,18 @@
     white-space: nowrap;
   }
   #clock {
-    font-size: 220px;
+    font-size: 240px;
     line-height: 1;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    letter-spacing: -5px;
+    letter-spacing: -7px;
   }
-  /* ===== 天氣：縮減留白 ===== */
+  /* ===== 天氣 ===== */
   .weather {
     border-bottom: 6px solid #000;
     padding: 17px 0 20px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
   .weatherhead {
     font-size: 36px;
@@ -109,17 +101,23 @@
     line-height: 1.7;
     font-weight: 500;
   }
-  /* ===== 行情：增加可用空間 ===== */
+  /* ===== 行情區：固定在下方並填滿可用高度 ===== */
   .markets {
+    position: absolute;
+    top: 680px;
+    bottom: 25px;
+    left: 42px;
+    right: 42px;
     display: table;
-    width: 100%;
+    width: auto;
     table-layout: fixed;
-    padding: 0;
+    border-top: 8px solid #000;
   }
   .market {
     display: table-cell;
     width: 33.33%;
-    padding: 10px 17px 15px;
+    height: 100%;
+    padding: 22px 17px 20px;
     vertical-align: top;
   }
   .market:first-child {
@@ -141,18 +139,17 @@
   .price {
     font-size: 43px;
     font-weight: bold;
-    margin-top: 22px;
+    margin-top: 25px;
     overflow-wrap: anywhere;
-    line-height: 1.15;
+    line-height: 1.2;
     letter-spacing: -0.5px;
   }
-  /* 漲跌幅：黑底白字 */
   .change-wrapper {
-    margin-top: 20px;
-    min-height: 58px;
+    margin-top: 22px;
+    min-height: 65px;
   }
   .change {
-    font-size: 28px;
+    font-size: 27px;
     font-weight: 900;
     display: inline-block;
     max-width: 100%;
@@ -161,29 +158,31 @@
     color: #fff;
     border: 3px solid #000;
     border-radius: 8px;
-    padding: 8px 10px;
+    padding: 8px 9px;
     letter-spacing: -0.5px;
-    box-shadow: 3px 3px 0 #666;
   }
   .sub {
     font-size: 22px;
-    line-height: 1.5;
-    margin-top: 18px;
+    line-height: 1.6;
+    margin-top: 20px;
     color: #333;
     overflow-wrap: anywhere;
+  }
+  .market-note {
+    font-size: 24px;
+    line-height: 1.8;
+    margin-top: 38px;
+    border-top: 3px solid #000;
+    padding-top: 20px;
   }
 </style>
 </head>
 <body>
 <div class="page">
   <div class="top">
-    <div class="datebox">
-      <div class="eyebrow">台北｜電子紙資訊看板</div>
-      <div id="date">正在讀取日期…</div>
-    </div>
-    <div class="clockbox">
-      <div id="clock">--:--:--</div>
-    </div>
+    <div class="eyebrow">台北｜電子紙資訊看板</div>
+    <div id="date">正在讀取日期…</div>
+    <div id="clock">--:--:--</div>
   </div>
   <div class="weather">
     <div class="weatherhead">天氣 WEATHER</div>
@@ -206,7 +205,11 @@
       <div class="change-wrapper">
         <span class="change" id="btcchange">載入中</span>
       </div>
-      <div class="sub" id="btctime">來源：CoinGecko</div>
+      <div class="sub">來源：CoinGecko</div>
+      <div class="market-note">
+        <div>加密貨幣</div>
+        <div>24 小時漲跌</div>
+      </div>
     </div>
     <div class="market">
       <div class="asset">ETH / 以太幣</div>
@@ -214,20 +217,30 @@
       <div class="change-wrapper">
         <span class="change" id="ethchange">載入中</span>
       </div>
-      <div class="sub" id="ethtime">來源：CoinGecko</div>
+      <div class="sub">來源：CoinGecko</div>
+      <div class="market-note">
+        <div>加密貨幣</div>
+        <div>24 小時漲跌</div>
+      </div>
     </div>
     <div class="market">
       <div class="asset">黃金 GOLD</div>
       <div class="price" id="gold">載入中</div>
       <div class="change-wrapper">
-        <span class="change" id="goldchange">載入中</span>
+        <span class="change" id="goldchange">累積觀察中</span>
       </div>
       <div class="sub" id="goldnote">美元／金衡盎司</div>
+      <div class="market-note">
+        <div>本頁觀察漲跌</div>
+        <div id="goldperiod">首次記錄價格</div>
+      </div>
     </div>
   </div>
 </div>
 <script type="text/javascript">
 (function () {
+  var previousGoldPrice = null;
+  var previousGoldTime = null;
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
   }
@@ -294,7 +307,7 @@
     }
     return Math.round(n).toLocaleString("en-US");
   }
-  /* ===== 漲跌幅：支援數字或數字字串 ===== */
+  /* ===== 漲跌幅 ===== */
   function setChange(id, value) {
     var el = document.getElementById(id);
     if (value === null || typeof value === "undefined" || value === "") {
@@ -383,92 +396,74 @@
       setChange("ethchange", data.ethereum.usd_24h_change);
     });
   }
-  /* ===== 黃金 ===== */
+  /* ===== 黃金：比較上次取得的價格 ===== */
   function loadGold() {
     xhr("https://api.gold-api.com/price/XAU", function (err, data) {
       if (err || !data || typeof data.price === "undefined") {
         document.getElementById("gold").innerHTML = "暫無資料";
         document.getElementById("goldnote").innerHTML = "API 連線失敗";
-        setChange("goldchange", null);
         return;
       }
       var price = Number(data.price);
-      if (!isFinite(price)) {
+      if (!isFinite(price) || price <= 0) {
         document.getElementById("gold").innerHTML = "暫無資料";
-        setChange("goldchange", null);
         return;
       }
       document.getElementById("gold").innerHTML =
         "$" + fmtGold(price);
       document.getElementById("goldnote").innerHTML =
         "美元／金衡盎司";
-      /*
-        優先讀取 API 的漲跌百分比欄位。
-        同時支援不同命名方式及數字字串。
-      */
-      var changePercent = null;
-      var percentFields = [
-        "chp",
-        "changePercent",
-        "change_percent",
-        "changePct",
-        "change_pct",
-        "percentChange",
-        "percent_change",
-        "priceChangePercent",
-        "price_change_percent"
-      ];
-      for (var i = 0; i < percentFields.length; i++) {
-        var field = percentFields[i];
-        if (
-          typeof data[field] !== "undefined" &&
-          data[field] !== null &&
-          data[field] !== ""
-        ) {
-          var candidate = Number(data[field]);
-          if (isFinite(candidate)) {
-            changePercent = candidate;
-            break;
-          }
+      var oldPrice = null;
+      var oldTime = null;
+      /* 優先讀取 Kindle 瀏覽器保存的前次價格 */
+      try {
+        var savedPrice = localStorage.getItem("dashboard_gold_price");
+        var savedTime = localStorage.getItem("dashboard_gold_time");
+        if (savedPrice !== null && savedTime !== null) {
+          oldPrice = Number(savedPrice);
+          oldTime = Number(savedTime);
         }
+      } catch (e) {
+        /* 若儲存功能不可用，改用本次頁面記憶 */
       }
-      /*
-        若 API 沒有百分比，但有價格漲跌金額，
-        使用「漲跌金額 ÷ 前一價格」計算百分比。
-      */
-      if (changePercent === null) {
-        var changeAmount = null;
-        var amountFields = [
-          "ch",
-          "change",
-          "priceChange",
-          "price_change"
-        ];
-        for (var j = 0; j < amountFields.length; j++) {
-          var amountField = amountFields[j];
-          if (
-            typeof data[amountField] !== "undefined" &&
-            data[amountField] !== null &&
-            data[amountField] !== ""
-          ) {
-            var amountCandidate = Number(data[amountField]);
-            if (isFinite(amountCandidate)) {
-              changeAmount = amountCandidate;
-              break;
-            }
-          }
-        }
-        if (changeAmount !== null && price - changeAmount > 0) {
-          var previousPrice = price - changeAmount;
-          changePercent =
-            changeAmount / previousPrice * 100;
-        }
+      if (oldPrice === null || !isFinite(oldPrice) || oldPrice <= 0) {
+        oldPrice = previousGoldPrice;
+        oldTime = previousGoldTime;
       }
-      /*
-        若 API 沒有提供任何漲跌欄位，
-        不自行猜測數字，明確顯示無資料。
-      */
-      setChange("goldchange", changePercent);
+      if (oldPrice !== null && isFinite(oldPrice) && oldPrice > 0) {
+        var percent = (price - oldPrice) / oldPrice * 100;
+        setChange("goldchange", percent);
+        if (oldTime && isFinite(oldTime)) {
+          var elapsed = Math.round((new Date().getTime() - oldTime) / 60000);
+          if (elapsed < 1) {
+            document.getElementById("goldperiod").innerHTML =
+              "與上次價格比較";
+          } else if (elapsed < 60) {
+            document.getElementById("goldperiod").innerHTML =
+              elapsed + " 分鐘前";
+          } else {
+            document.getElementById("goldperiod").innerHTML =
+              Math.floor(elapsed / 60) + " 小時前";
+          }
+        } else {
+          document.getElementById("goldperiod").innerHTML =
+            "與上次價格比較";
+        }
+      } else {
+        document.getElementById("goldchange").innerHTML =
+          "累積觀察中";
+        document.getElementById("goldperiod").innerHTML =
+          "首次記錄價格";
+      }
+      var now = new Date().getTime();
+      previousGoldPrice = price;
+      previousGoldTime = now;
+      try {
+        localStorage.setItem("dashboard_gold_price", String(price));
+        localStorage.setItem("dashboard_gold_time", String(now));
+      } catch (e) {
+        /* 無法保存時仍可在本頁面內比較 */
+      }
     });
   }
   /* ===== 定時更新 ===== */
