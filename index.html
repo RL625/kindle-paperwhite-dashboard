@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -22,7 +23,6 @@
     display: table;
     table-layout: fixed;
   }
-
   /* ===== 頂部 ===== */
   .top {
     display: table;
@@ -53,7 +53,6 @@
     font-weight: bold;
     font-variant-numeric: tabular-nums;
   }
-
   /* ===== 天氣 ===== */
   .weather {
     border-bottom: 6px solid #000;
@@ -95,7 +94,6 @@
     line-height: 2.3;
     font-weight: 500;
   }
-
   /* ===== 行情 ===== */
   .markets {
     display: table;
@@ -127,7 +125,6 @@
     overflow-wrap: break-word;
     letter-spacing: -0.5px;
   }
-  
   /* 極致顯眼：黑底白字 + 粗框標籤 */
   .change-wrapper {
     margin-top: 20px;
@@ -144,7 +141,6 @@
     letter-spacing: -0.5px;
     box-shadow: 4px 4px 0px #666; /* 增加立體顯眼度 */
   }
-  
   .sub {
     font-size: 24px;
     line-height: 1.5;
@@ -162,7 +158,6 @@
     </div>
     <div class="clockbox"><div id="clock">--:--:--</div></div>
   </div>
-
   <div class="weather">
     <div class="weatherhead">天氣 WEATHER</div>
     <div class="weathergrid">
@@ -177,7 +172,6 @@
       </div>
     </div>
   </div>
-
   <div class="markets">
     <div class="market">
       <div class="asset">BTC / 比特幣</div>
@@ -212,7 +206,6 @@
     var d = new Date();
     var utc = d.getTime() + (d.getTimezoneOffset() * 60000);
     var twDate = new Date(utc + (3600000 * 8));
-    
     var days = ["日","一","二","三","四","五","六"];
     document.getElementById("clock").innerHTML = pad(twDate.getHours()) + ":" + pad(twDate.getMinutes()) + ":" + pad(twDate.getSeconds());
     document.getElementById("date").innerHTML = twDate.getFullYear() + "年" + (twDate.getMonth()+1) + "月" + twDate.getDate() + "日 星期" + days[twDate.getDay()];
@@ -231,34 +224,29 @@
     req.onerror = function () { callback(new Error("network"), null); };
     req.send(null);
   }
-  
-  // 【核心修正】強制數字格式化，絕對鎖定小數點位數
+  // 黃金價格固定小數點後兩位，並加上千分位逗號
   function fmtGold(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
-    // 強制截斷至小數點後兩位，並補零
     var fixed = (Math.floor(n * 100) / 100).toFixed(2);
-    // 加上千分位逗號
     var parts = fixed.split(".");
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return parts.join(".");
   }
-
+  // BTC、ETH 價格加上千分位逗號
   function fmtCrypto(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
     return Math.round(n).toLocaleString("en-US");
   }
-
   function setChange(id, value) {
     var el = document.getElementById(id);
-    if (typeof value !== "number" || !isFinite(value)) { 
-      el.innerHTML = "暫無資料"; 
-      return; 
+    if (typeof value !== "number" || !isFinite(value)) {
+      el.innerHTML = "暫無資料";
+      return;
     }
-    // 強制漲跌幅保留小數點後 2 位，並加上 24h 區間標示
+    // 保留小數點後 2 位，不顯示 24h 標示
     var sign = value > 0 ? "+" : "";
-    el.innerHTML = "24h: " + sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
+    el.innerHTML = sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
   }
-
   function loadWeather() {
     var url = "https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1";
     xhr(url, function (err, data) {
@@ -304,10 +292,9 @@
         document.getElementById("goldnote").innerHTML = "API 連線失敗";
         return;
       }
-      // 【絕對鎖定】黃金價格小數點 2 位
+      // 黃金價格小數點後兩位
       document.getElementById("gold").innerHTML = "$" + fmtGold(data.price);
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
-      
       // 黃金 24 小時漲跌幅
       if (typeof data.chp !== "undefined") {
         setChange("goldchange", data.chp);
