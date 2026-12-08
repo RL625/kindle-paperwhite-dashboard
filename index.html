@@ -58,13 +58,13 @@
   /* ===== 天氣 ===== */
   .weather {
     border-bottom: 6px solid #000;
-    padding: 60px 0 70px;
-    margin-bottom: 45px;
+    padding: 55px 0 65px;
+    margin-bottom: 40px;
   }
   .weatherhead {
     font-size: 42px;
     font-weight: bold;
-    margin-bottom: 45px;
+    margin-bottom: 40px;
     letter-spacing: 1px;
   }
   .weathergrid {
@@ -81,24 +81,33 @@
     border-left: 4px solid #000;
     padding-left: 45px;
   }
-  #temp {
+  .temp-row {
+    display: table;
+    width: 100%;
+  }
+  .temp-icon, .temp-num {
+    display: table-cell;
+    vertical-align: middle;
+  }
+  .temp-icon {
+    width: 110px;
+    font-size: 92px;
+    line-height: 1;
+    text-align: center;
+  }
+  .temp-num {
     font-size: 140px;
     font-weight: bold;
     line-height: 0.95;
   }
-  #weathericon {
-    font-size: 90px;
-    vertical-align: middle;
-    margin-right: 12px;
-  }
   #condition {
-    font-size: 44px;
+    font-size: 42px;
     font-weight: bold;
-    margin-top: 28px;
+    margin-top: 22px;
   }
   .small {
     font-size: 38px;
-    line-height: 2.3;
+    line-height: 2.25;
     font-weight: 500;
   }
 
@@ -112,7 +121,7 @@
   .market {
     display: table-cell;
     width: 33.33%;
-    padding: 10px 15px;
+    padding: 10px 12px;
     vertical-align: top;
   }
   .market:first-child { padding-left: 0; }
@@ -121,18 +130,18 @@
     border-left: 4px solid #000;
   }
   .asset {
-    font-size: 36px;
+    font-size: 34px;
     font-weight: bold;
     border-bottom: 4px solid #000;
-    padding-bottom: 18px;
+    padding-bottom: 16px;
     white-space: nowrap;
   }
   .logo {
     display: inline-block;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     vertical-align: middle;
-    margin-right: 8px;
+    margin-right: 6px;
   }
   .logo svg {
     width: 100%;
@@ -140,16 +149,14 @@
     display: block;
   }
   .price {
-    font-size: 48px;
+    font-size: 46px;
     font-weight: bold;
-    margin-top: 25px;
-    overflow-wrap: break-word;
+    margin-top: 22px;
     letter-spacing: -0.5px;
   }
   
-  /* 極致顯眼：黑底白字 + 粗框標籤 */
   .change-wrapper {
-    margin-top: 20px;
+    margin-top: 18px;
   }
   .change {
     font-size: 28px;
@@ -167,7 +174,7 @@
   .sub {
     font-size: 24px;
     line-height: 1.5;
-    margin-top: 20px;
+    margin-top: 18px;
     color: #333;
   }
 </style>
@@ -186,7 +193,10 @@
     <div class="weatherhead">天氣 WEATHER</div>
     <div class="weathergrid">
       <div class="weathermain">
-        <div><span id="weathericon">☁</span><span id="temp">--°C</span></div>
+        <div class="temp-row">
+          <div class="temp-icon" id="weathericon">☁</div>
+          <div class="temp-num" id="temp">--°C</div>
+        </div>
         <div id="condition">正在讀取台北天氣…</div>
       </div>
       <div class="weatherextra small">
@@ -200,7 +210,12 @@
   <div class="markets">
     <div class="market">
       <div class="asset">
-        <span class="logo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="white" stroke="black" stroke-width="4"/><path d="M24 12h15c13 0 15 17 3 20 15 3 12 21-3 21H23M29 8v48M39 8v48" fill="none" stroke="black" stroke-width="5"/><path d="M22 22h17c7 0 7 9 0 9H22m0 9h19c8 0 8 10 0 10H22" fill="none" stroke="black" stroke-width="4"/></svg></span>
+        <span class="logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" fill="none" stroke="#000" stroke-width="5"/>
+            <text x="32" y="42" text-anchor="middle" font-size="28" font-weight="bold" font-family="Arial">B</text>
+          </svg>
+        </span>
         BTC / 比特幣
       </div>
       <div class="price" id="btc">載入中</div>
@@ -211,7 +226,12 @@
     </div>
     <div class="market">
       <div class="asset">
-        <span class="logo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="32,2 9,34 32,46 55,34" fill="white" stroke="black" stroke-width="3"/><polygon points="32,51 9,39 32,62 55,39" fill="black" stroke="black" stroke-width="2"/><path d="M32 2v44M9 34l23 12 23-12" fill="none" stroke="black" stroke-width="2"/></svg></span>
+        <span class="logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,6 12,36 32,50 52,36" fill="none" stroke="#000" stroke-width="5"/>
+            <polygon points="32,54 12,40 32,62 52,40" fill="#000"/>
+          </svg>
+        </span>
         ETH / 以太幣
       </div>
       <div class="price" id="eth">載入中</div>
@@ -222,7 +242,14 @@
     </div>
     <div class="market">
       <div class="asset">
-        <span class="logo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M7 23L17 8h30l10 15z" fill="white" stroke="black" stroke-width="3"/><path d="M7 23h50l5 31H2z" fill="white" stroke="black" stroke-width="4"/><path d="M17 8l8 15M47 8l-8 15M13 34h38M11 44h42" stroke="black" stroke-width="2" fill="none"/></svg></span>
+        <span class="logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="18" width="44" height="36" rx="4" fill="none" stroke="#000" stroke-width="5"/>
+            <rect x="18" y="10" width="28" height="12" rx="2" fill="none" stroke="#000" stroke-width="4"/>
+            <line x1="20" y1="30" x2="44" y2="30" stroke="#000" stroke-width="3"/>
+            <line x1="20" y1="40" x2="44" y2="40" stroke="#000" stroke-width="3"/>
+          </svg>
+        </span>
         黃金 GOLD
       </div>
       <div class="price" id="gold">載入中</div>
@@ -260,7 +287,6 @@
     req.send(null);
   }
   
-  // 強制千分位 + 小數位鎖定
   function fmtGold(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
     var fixed = (Math.floor(n * 100) / 100).toFixed(2);
@@ -278,7 +304,7 @@
   function setChange(id, value) {
     var el = document.getElementById(id);
     if (typeof value !== "number" || !isFinite(value)) { 
-      el.innerHTML = "暫無資料"; 
+      el.innerHTML = "--"; 
       return; 
     }
     var sign = value > 0 ? "+" : "";
@@ -296,14 +322,14 @@
       var code = c.weather_code;
       var desc = "多雲";
       var icon = "☁";
-      if (code === 0) { desc = "晴朗"; icon = "☀️"; }
-      else if (code === 1 || code === 2) { desc = "晴時多雲"; icon = "🌤"; }
-      else if (code === 3) { desc = "陰天"; icon = "☁️"; }
-      else if (code >= 45 && code <= 48) { desc = "有霧"; icon = "🌫️"; }
-      else if (code >= 51 && code <= 67) { desc = "毛毛雨／雨"; icon = "🌧"; }
-      else if (code >= 71 && code <= 77) { desc = "降雪"; icon = "❄️"; }
-      else if (code >= 80 && code <= 82) { desc = "陣雨"; icon = "🌦"; }
-      else if (code >= 95) { desc = "雷雨"; icon = "⛈️"; }
+      if (code === 0) { desc = "晴朗"; icon = "☀"; }
+      else if (code === 1 || code === 2) { desc = "晴時多雲"; icon = "☁"; }
+      else if (code === 3) { desc = "陰天"; icon = "☁"; }
+      else if (code >= 45 && code <= 48) { desc = "有霧"; icon = "≈"; }
+      else if (code >= 51 && code <= 67) { desc = "毛毛雨／雨"; icon = "☂"; }
+      else if (code >= 71 && code <= 77) { desc = "降雪"; icon = "❄"; }
+      else if (code >= 80 && code <= 82) { desc = "陣雨"; icon = "☂"; }
+      else if (code >= 95) { desc = "雷雨"; icon = "⚡"; }
       
       document.getElementById("weathericon").innerHTML = icon;
       document.getElementById("temp").innerHTML = Math.round(c.temperature_2m) + "°C";
@@ -337,7 +363,7 @@
       document.getElementById("gold").innerHTML = "$" + fmtGold(price);
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
 
-      // 用 localStorage 記住上次價格，計算漲跌幅
+      // 用 localStorage 計算相對漲跌
       try {
         var prev = localStorage.getItem("goldPrevPrice");
         if (prev !== null) {
