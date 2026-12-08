@@ -5,352 +5,408 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1072, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="color-scheme" content="light">
-<title>台北電子紙資訊看板</title>
+<title>電子紙資訊看板</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html, body {
-  width: 1072px;
-  height: 1520px;
-  overflow: hidden;
-  background: #fff;
-  color: #000;
-  font-family: Arial, "Noto Sans TC", sans-serif;
-}
+  html, body {
+    width: 1072px;
+    min-height: 1520px;
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Noto Sans TC", sans-serif;
+  }
 
-body {
-  -webkit-text-size-adjust: none;
-}
+  body {
+    padding: 34px 42px;
+  }
 
-.page {
-  width: 1072px;
-  height: 1520px;
-  padding: 32px 38px 24px;
-  overflow: hidden;
-}
+  .page {
+    width: 100%;
+  }
 
-/* ===== 共用標題 ===== */
+  /* 頁首 */
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 5px solid #000;
+    padding-bottom: 18px;
+  }
 
-.section-label {
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
-}
+  .brand {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 4px;
+  }
 
-.section-label .en {
-  font-size: 19px;
-  letter-spacing: 2px;
-  margin-left: 10px;
-}
+  .edition {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
 
-/* ===== 日期與時間 ===== */
+  /* 日期與時鐘 */
+  .date-area {
+    margin-top: 28px;
+    padding: 20px 0 24px;
+    border-bottom: 2px solid #000;
+  }
 
-.top {
-  display: table;
-  width: 100%;
-  padding-bottom: 24px;
-  margin-bottom: 22px;
-  border-bottom: 7px solid #000;
-}
+  .date {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
 
-.datebox, .clockbox {
-  display: table-cell;
-  vertical-align: middle;
-}
+  .clock {
+    margin-top: 8px;
+    font-size: 94px;
+    line-height: 1.1;
+    font-weight: bold;
+    letter-spacing: 4px;
+  }
 
-.datebox {
-  width: 48%;
-}
+  .clock-note {
+    margin-top: 8px;
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
 
-.clockbox {
-  width: 52%;
-  text-align: right;
-}
+  /* 區塊標題 */
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid #000;
+    padding: 12px 0;
+    margin-bottom: 18px;
+  }
 
-.eyebrow {
-  font-size: 29px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
+  .section-title .zh {
+    font-size: 31px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
 
-#date {
-  font-size: 34px;
-  font-weight: bold;
-  margin-top: 15px;
-}
+  .section-title .en {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
 
-#clock {
-  font-size: 96px;
-  font-weight: bold;
-  line-height: 1;
-  letter-spacing: -3px;
-  font-variant-numeric: tabular-nums;
-}
+  /* 天氣 */
+  .weather-section {
+    margin-top: 26px;
+  }
 
-/* ===== 天氣 ===== */
+  .weather-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px 18px;
+  }
 
-.weather {
-  padding: 22px 0 28px;
-  margin-bottom: 22px;
-  border-bottom: 5px solid #000;
-}
+  .weather-place {
+    font-size: 26px;
+    font-weight: bold;
+  }
 
-.weathergrid {
-  display: table;
-  width: 100%;
-}
+  .weather-desc {
+    margin-top: 12px;
+    font-size: 23px;
+    font-weight: bold;
+  }
 
-.weathermain, .weatherextra {
-  display: table-cell;
-  vertical-align: middle;
-}
+  .temperature {
+    font-size: 76px;
+    line-height: 1;
+    font-weight: bold;
+  }
 
-.weathermain {
-  width: 48%;
-}
+  .weather-details {
+    display: flex;
+    border-top: 2px solid #999;
+    border-bottom: 2px solid #000;
+    padding: 16px 0;
+  }
 
-.weatherextra {
-  width: 52%;
-  border-left: 4px solid #000;
-  padding-left: 30px;
-}
+  .weather-detail {
+    flex: 1;
+    text-align: center;
+    border-right: 2px solid #999;
+  }
 
-#temp {
-  font-size: 112px;
-  font-weight: bold;
-  line-height: 1;
-  letter-spacing: -4px;
-}
+  .weather-detail:last-child {
+    border-right: none;
+  }
 
-#condition {
-  font-size: 29px;
-  line-height: 1.4;
-  font-weight: bold;
-  margin-top: 16px;
-}
+  .detail-label {
+    font-size: 19px;
+    color: #333;
+  }
 
-.weatherextra div {
-  font-size: 27px;
-  line-height: 1.85;
-  font-weight: bold;
-}
+  .detail-value {
+    margin-top: 8px;
+    font-size: 27px;
+    font-weight: bold;
+  }
 
-/* ===== 金融行情 ===== */
+  /* 加密貨幣 */
+  .market-section {
+    margin-top: 27px;
+  }
 
-.markets {
-  display: table;
-  width: 100%;
-  table-layout: fixed;
-  padding-bottom: 25px;
-  margin-bottom: 22px;
-  border-bottom: 7px solid #000;
-}
+  .market-grid {
+    display: flex;
+    gap: 20px;
+  }
 
-.market {
-  display: table-cell;
-  width: 33.33%;
-  padding: 0 16px;
-  vertical-align: top;
-}
+  .market-card {
+    flex: 1;
+    border: 3px solid #000;
+    padding: 18px 20px;
+    min-height: 142px;
+  }
 
-.market:first-child {
-  padding-left: 0;
-}
+  .market-name {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
 
-.market:last-child {
-  padding-right: 0;
-}
+  .market-symbol {
+    margin-left: 8px;
+    font-size: 18px;
+    font-weight: normal;
+  }
 
-.market + .market {
-  border-left: 3px solid #000;
-}
+  .market-price {
+    margin-top: 18px;
+    font-size: 35px;
+    font-weight: bold;
+    overflow-wrap: break-word;
+  }
 
-.asset {
-  min-height: 49px;
-  padding-bottom: 12px;
-  border-bottom: 3px solid #000;
-  font-size: 29px;
-  font-weight: bold;
-  letter-spacing: -1px;
-}
+  .market-subtitle {
+    margin-top: 7px;
+    font-size: 17px;
+    color: #333;
+  }
 
-.price {
-  margin-top: 20px;
-  font-size: 43px;
-  line-height: 1.15;
-  font-weight: bold;
-  letter-spacing: -1px;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-}
+  /* 黃金 */
+  .gold-section {
+    margin-top: 27px;
+  }
 
-.change-wrapper {
-  margin-top: 16px;
-  min-height: 48px;
-}
+  .gold-card {
+    border: 3px solid #000;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
-.change {
-  display: inline-block;
-  padding: 7px 10px;
-  border: 2px solid #000;
-  background: #000;
-  color: #fff;
-  font-size: 24px;
-  line-height: 1.2;
-  font-weight: bold;
-  letter-spacing: -0.5px;
-}
+  .gold-name {
+    font-size: 26px;
+    font-weight: bold;
+  }
 
-.sub {
-  margin-top: 13px;
-  color: #333;
-  font-size: 18px;
-  line-height: 1.4;
-}
+  .gold-note {
+    margin-top: 8px;
+    font-size: 18px;
+    color: #333;
+  }
 
-/* ===== 新聞 ===== */
+  .gold-price {
+    font-size: 44px;
+    font-weight: bold;
+    text-align: right;
+  }
 
-.news-box {
-  height: 445px;
-  border: 4px solid #000;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-}
+  .gold-unit {
+    margin-top: 6px;
+    font-size: 17px;
+    text-align: right;
+  }
 
-.news-header {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: space-between;
-  align-items: center;
-  padding: 13px 19px;
-  background: #000;
-  color: #fff;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
+  /* 新聞 */
+  .news-section {
+    margin-top: 28px;
+  }
 
-.news-header .live {
-  font-size: 19px;
-  letter-spacing: 3px;
-}
+  .news-box {
+    height: 445px;
+    border: 4px solid #000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
 
-.news-content {
-  padding: 8px 20px 12px;
-  overflow: hidden;
-  flex: 1;
-}
+  .news-header {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 19px;
+    background: #000;
+    color: #fff;
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
 
-.news-item {
-  padding: 9px 0;
-  border-bottom: 2px solid #999;
-  font-size: 23px;
-  line-height: 1.38;
-  font-weight: bold;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-}
+  .news-header .live {
+    font-size: 19px;
+    letter-spacing: 3px;
+  }
 
-.news-status {
-  padding: 18px 0;
-  font-size: 22px;
-  line-height: 1.5;
-  font-weight: bold;
-}
+  .news-content {
+    padding: 8px 20px 12px;
+    overflow: hidden;
+    flex: 1;
+  }
 
-.footer {
-  margin-top: 14px;
-  font-size: 17px;
-  color: #333;
-  text-align: right;
-}
+  .news-item {
+    padding: 12px 0;
+    border-bottom: 2px solid #999;
+    font-size: 30px;
+    line-height: 1.5;
+    font-weight: bold;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .news-status {
+    padding: 18px 0;
+    font-size: 22px;
+    line-height: 1.5;
+    font-weight: bold;
+  }
+
+  /* 頁尾 */
+  .footer {
+    margin-top: 14px;
+    font-size: 17px;
+    color: #333;
+    text-align: right;
+  }
 </style>
 </head>
 
 <body>
 <div class="page">
 
-  <!-- 日期與時間 -->
-  <div class="top">
-    <div class="datebox">
-      <div class="eyebrow">台北｜電子紙資訊看板</div>
-      <div id="date">正在讀取日期…</div>
-    </div>
-    <div class="clockbox">
-      <div id="clock">--:--:--</div>
-    </div>
+  <div class="topline">
+    <div class="brand">每日資訊看板</div>
+    <div class="edition">DAILY BRIEFING</div>
+  </div>
+
+  <div class="date-area">
+    <div class="date" id="date">正在載入日期…</div>
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="clock-note">TAIPEI · TAIWAN</div>
   </div>
 
   <!-- 天氣 -->
-  <div class="weather">
-    <div class="section-label">
-      天氣 <span class="en">WEATHER / TAIPEI</span>
+  <div class="weather-section">
+    <div class="section-title">
+      <div class="zh">台北天氣</div>
+      <div class="en">WEATHER</div>
     </div>
 
-    <div class="weathergrid">
-      <div class="weathermain">
-        <div id="temp">--°C</div>
-        <div id="condition">正在讀取台北天氣…</div>
+    <div class="weather-main">
+      <div>
+        <div class="weather-place">台北市</div>
+        <div class="weather-desc" id="weatherDesc">正在取得天氣資料…</div>
       </div>
+      <div class="temperature" id="temperature">--°</div>
+    </div>
 
-      <div class="weatherextra">
-        <div id="range">今日高低溫：-- / --°C</div>
-        <div id="rain">降雨機率：--%</div>
-        <div id="wind">風速：-- km/h</div>
+    <div class="weather-details">
+      <div class="weather-detail">
+        <div class="detail-label">體感溫度</div>
+        <div class="detail-value" id="feelsLike">--°C</div>
+      </div>
+      <div class="weather-detail">
+        <div class="detail-label">相對濕度</div>
+        <div class="detail-value" id="humidity">--%</div>
+      </div>
+      <div class="weather-detail">
+        <div class="detail-label">風速</div>
+        <div class="detail-value" id="wind">-- km/h</div>
       </div>
     </div>
   </div>
 
-  <!-- 金融行情 -->
-  <div class="markets">
-
-    <div class="market">
-      <div class="asset">BTC / 比特幣</div>
-      <div class="price" id="btc">載入中</div>
-      <div class="change-wrapper">
-        <span class="change" id="btcchange">--</span>
-      </div>
-      <div class="sub" id="btctime">資料來源：CoinGecko</div>
+  <!-- 加密貨幣 -->
+  <div class="market-section">
+    <div class="section-title">
+      <div class="zh">加密貨幣</div>
+      <div class="en">CRYPTO MARKET · USD</div>
     </div>
 
-    <div class="market">
-      <div class="asset">ETH / 以太幣</div>
-      <div class="price" id="eth">載入中</div>
-      <div class="change-wrapper">
-        <span class="change" id="ethchange">--</span>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-name">
+          Bitcoin <span class="market-symbol">BTC</span>
+        </div>
+        <div class="market-price" id="btcPrice">載入中…</div>
+        <div class="market-subtitle">比特幣｜美元報價</div>
       </div>
-      <div class="sub" id="ethtime">資料來源：CoinGecko</div>
-    </div>
 
-    <div class="market">
-      <div class="asset">黃金 / GOLD</div>
-      <div class="price" id="gold">載入中</div>
-      <div class="change-wrapper">
-        <span class="change" id="goldchange">--</span>
+      <div class="market-card">
+        <div class="market-name">
+          Ethereum <span class="market-symbol">ETH</span>
+        </div>
+        <div class="market-price" id="ethPrice">載入中…</div>
+        <div class="market-subtitle">以太幣｜美元報價</div>
       </div>
-      <div class="sub" id="goldnote">USD / troy oz</div>
     </div>
-
   </div>
 
-  <!-- 即時新聞 -->
-  <div class="news-box">
-    <div class="news-header">
-      <span>台灣即時頭條 NEWS</span>
-      <span class="live">LIVE</span>
+  <!-- 黃金 -->
+  <div class="gold-section">
+    <div class="section-title">
+      <div class="zh">國際黃金</div>
+      <div class="en">GOLD · USD</div>
     </div>
 
-    <div class="news-content" id="newsContent">
-      <div class="news-status">正在讀取新聞…</div>
+    <div class="gold-card">
+      <div>
+        <div class="gold-name">現貨黃金</div>
+        <div class="gold-note">XAU / 美元／金衡盎司</div>
+      </div>
+      <div>
+        <div class="gold-price" id="goldPrice">載入中…</div>
+        <div class="gold-unit">USD / oz</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新聞 -->
+  <div class="news-section">
+    <div class="section-title">
+      <div class="zh">即時新聞</div>
+      <div class="en">LATEST NEWS</div>
+    </div>
+
+    <div class="news-box">
+      <div class="news-header">
+        <span>今日焦點</span>
+        <span class="live">● NEWS</span>
+      </div>
+
+      <div class="news-content" id="newsContent">
+        <div class="news-status">正在載入新聞…</div>
+      </div>
     </div>
   </div>
 
@@ -360,236 +416,179 @@ body {
 
 </div>
 
-<script type="text/javascript">
-(function () {
-
-  var NEWS_REFRESH = 900000;
-  var NEWS_COUNT = 7;
+<script>
+  /* 基本設定 */
+  var REFRESH_INTERVAL = 900000;
+  var NEWS_COUNT = 5;
 
   function pad(n) {
-    return n < 10 ? "0" + n : "" + n;
+    return n < 10 ? "0" + n : String(n);
   }
 
-  /* ===== 台灣時間 ===== */
-
-  function updateClock() {
-    var d = new Date();
-    var utc = d.getTime() + d.getTimezoneOffset() * 60000;
-    var tw = new Date(utc + 28800000);
-
-    var days = ["日", "一", "二", "三", "四", "五", "六"];
-
-    document.getElementById("clock").innerHTML =
-      pad(tw.getHours()) + ":" +
-      pad(tw.getMinutes()) + ":" +
-      pad(tw.getSeconds());
-
-    document.getElementById("date").innerHTML =
-      tw.getFullYear() + "年" +
-      (tw.getMonth() + 1) + "月" +
-      tw.getDate() + "日 星期" +
-      days[tw.getDay()];
+  function formatNumber(value, decimals) {
+    var n = Number(value);
+    if (!isFinite(n)) return "--";
+    return n.toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
   }
 
-  /* ===== API 請求 ===== */
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
 
+  /* 舊版瀏覽器相容的 XHR */
   function xhr(url, callback) {
-    var req = new XMLHttpRequest();
-    var finished = false;
+    var request = new XMLHttpRequest();
 
-    function done(err, data) {
-      if (finished) return;
-      finished = true;
-      callback(err, data);
-    }
+    request.open("GET", url, true);
+    request.timeout = 15000;
 
-    req.open("GET", url, true);
-    req.timeout = 15000;
+    request.onreadystatechange = function() {
+      if (request.readyState !== 4) return;
 
-    req.onreadystatechange = function () {
-      if (req.readyState !== 4) return;
-
-      if (req.status >= 200 && req.status < 300) {
+      if (request.status >= 200 && request.status < 300) {
         try {
-          done(null, JSON.parse(req.responseText));
+          var data = JSON.parse(request.responseText);
+          callback(null, data);
         } catch (e) {
-          done(e, null);
+          callback(e, null);
         }
       } else {
-        done(new Error("HTTP " + req.status), null);
+        callback(new Error("HTTP " + request.status), null);
       }
     };
 
-    req.onerror = function () {
-      done(new Error("network"), null);
+    request.onerror = function() {
+      callback(new Error("Network error"), null);
     };
 
-    req.ontimeout = function () {
-      done(new Error("timeout"), null);
+    request.ontimeout = function() {
+      callback(new Error("Request timeout"), null);
     };
 
     try {
-      req.send(null);
+      request.send();
     } catch (e) {
-      done(e, null);
+      callback(e, null);
     }
   }
 
-  /* ===== 價格格式 ===== */
+  /* 日期與時鐘 */
+  function updateClock() {
+    var now = new Date();
 
-  function fmtGold(n) {
-    if (typeof n !== "number" || !isFinite(n)) {
-      return "--";
-    }
+    var weekdays = [
+      "星期日", "星期一", "星期二", "星期三",
+      "星期四", "星期五", "星期六"
+    ];
 
-    var fixed = (Math.floor(n * 100) / 100).toFixed(2);
-    var parts = fixed.split(".");
+    setText(
+      "date",
+      now.getFullYear() + " 年 " +
+      (now.getMonth() + 1) + " 月 " +
+      now.getDate() + " 日　" +
+      weekdays[now.getDay()]
+    );
 
-    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
-    return parts.join(".");
+    setText(
+      "clock",
+      pad(now.getHours()) + ":" +
+      pad(now.getMinutes()) + ":" +
+      pad(now.getSeconds())
+    );
   }
 
-  function fmtCrypto(n) {
-    if (typeof n !== "number" || !isFinite(n)) {
-      return "--";
-    }
-
-    return Math.round(n).toLocaleString("en-US");
+  /* 天氣代碼轉文字 */
+  function weatherDescription(code) {
+    if (code === 0) return "晴朗";
+    if (code === 1) return "大致晴朗";
+    if (code === 2) return "多雲時晴";
+    if (code === 3) return "陰天";
+    if (code === 45 || code === 48) return "有霧";
+    if (code === 51 || code === 53 || code === 55) return "毛毛雨";
+    if (code === 56 || code === 57) return "凍毛毛雨";
+    if (code === 61 || code === 63 || code === 65) return "下雨";
+    if (code === 66 || code === 67) return "凍雨";
+    if (code === 71 || code === 73 || code === 75) return "下雪";
+    if (code === 77) return "雪粒";
+    if (code === 80 || code === 81 || code === 82) return "陣雨";
+    if (code === 85 || code === 86) return "陣雪";
+    if (code === 95) return "雷雨";
+    if (code === 96 || code === 99) return "雷雨伴隨冰雹";
+    return "天氣資料更新中";
   }
 
-  function setChange(id, value) {
-    var el = document.getElementById(id);
-
-    if (typeof value !== "number" || !isFinite(value)) {
-      el.innerHTML = "--";
-      return;
-    }
-
-    var sign = value > 0 ? "+" : "";
-
-    el.innerHTML =
-      sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
-  }
-
-  /* ===== 天氣 ===== */
-
+  /* 台北天氣：Open-Meteo */
   function loadWeather() {
     var url =
       "https://api.open-meteo.com/v1/forecast" +
-      "?latitude=25.0330" +
+      "?latitude=25.033" +
       "&longitude=121.5654" +
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m" +
-      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
-      "&timezone=Asia%2FTaipei&forecast_days=1";
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
+      "&timezone=Asia%2FTaipei";
 
-    xhr(url, function (err, data) {
-      if (err || !data || !data.current || !data.daily) {
-        document.getElementById("condition").innerHTML =
-          "天氣資料暫時無法取得";
+    xhr(url, function(err, data) {
+      if (err || !data || !data.current) {
+        setText("weatherDesc", "天氣資料暫時無法取得");
         return;
       }
 
       var c = data.current;
-      var code = c.weather_code;
-      var desc = "多雲";
 
-      if (code === 0) desc = "晴朗";
-      else if (code === 1) desc = "大致晴朗";
-      else if (code === 2) desc = "晴時多雲";
-      else if (code === 3) desc = "陰天";
-      else if (code >= 45 && code <= 48) desc = "有霧";
-      else if (code >= 51 && code <= 67) desc = "毛毛雨／雨";
-      else if (code >= 71 && code <= 77) desc = "降雪";
-      else if (code >= 80 && code <= 82) desc = "陣雨";
-      else if (code >= 95) desc = "雷雨";
-
-      document.getElementById("temp").innerHTML =
-        Math.round(c.temperature_2m) + "°C";
-
-      document.getElementById("condition").innerHTML =
-        desc + "｜體感 " +
-        Math.round(c.apparent_temperature) + "°C";
-
-      document.getElementById("range").innerHTML =
-        "今日高低溫：" +
-        Math.round(data.daily.temperature_2m_max[0]) + " / " +
-        Math.round(data.daily.temperature_2m_min[0]) + "°C";
-
-      document.getElementById("rain").innerHTML =
-        "降雨機率：" +
-        data.daily.precipitation_probability_max[0] + "%";
-
-      document.getElementById("wind").innerHTML =
-        "風速：" + Math.round(c.wind_speed_10m) + " km/h";
+      setText("temperature", Math.round(c.temperature_2m) + "°");
+      setText("feelsLike", Math.round(c.apparent_temperature) + "°C");
+      setText("humidity", Math.round(c.relative_humidity_2m) + "%");
+      setText("wind", Math.round(c.wind_speed_10m) + " km/h");
+      setText("weatherDesc", weatherDescription(c.weather_code));
     });
   }
 
-  /* ===== BTC 與 ETH ===== */
-
+  /* 加密貨幣：CoinGecko */
   function loadCrypto() {
     var url =
       "https://api.coingecko.com/api/v3/simple/price" +
-      "?ids=bitcoin%2Cethereum" +
-      "&vs_currencies=usd" +
-      "&include_24hr_change=true";
+      "?ids=bitcoin%2Cethereum&vs_currencies=usd";
 
-    xhr(url, function (err, data) {
-      if (err || !data || !data.bitcoin || !data.ethereum) {
-        document.getElementById("btc").innerHTML = "暫無資料";
-        document.getElementById("eth").innerHTML = "暫無資料";
+    xhr(url, function(err, data) {
+      if (err || !data) {
+        setText("btcPrice", "暫時無法取得");
+        setText("ethPrice", "暫時無法取得");
         return;
       }
 
-      document.getElementById("btc").innerHTML =
-        "$" + fmtCrypto(data.bitcoin.usd);
-
-      document.getElementById("eth").innerHTML =
-        "$" + fmtCrypto(data.ethereum.usd);
-
-      setChange("btcchange", data.bitcoin.usd_24h_change);
-      setChange("ethchange", data.ethereum.usd_24h_change);
-    });
-  }
-
-  /* ===== 黃金 ===== */
-
-  function loadGold() {
-    xhr("https://api.gold-api.com/price/XAU", function (err, data) {
-      if (err || !data || typeof data.price !== "number") {
-        document.getElementById("gold").innerHTML = "暫無資料";
-        return;
-      }
-
-      var currentPrice = data.price;
-
-      document.getElementById("gold").innerHTML =
-        "$" + fmtGold(currentPrice);
-
-      if (typeof data.open_price === "number" && data.open_price > 0) {
-        setChange(
-          "goldchange",
-          ((currentPrice - data.open_price) / data.open_price) * 100
-        );
-      } else if (typeof data.chp === "number") {
-        setChange("goldchange", data.chp);
+      if (data.bitcoin && data.bitcoin.usd !== undefined) {
+        setText("btcPrice", "$" + formatNumber(data.bitcoin.usd, 0));
       } else {
-        xhr("https://api.gold-api.com/stat", function (err2, stat) {
-          if (!err2 && stat && typeof stat.open === "number") {
-            setChange(
-              "goldchange",
-              ((currentPrice - stat.open) / stat.open) * 100
-            );
-          } else {
-            document.getElementById("goldchange").innerHTML = "--";
-          }
-        });
+        setText("btcPrice", "暫無資料");
+      }
+
+      if (data.ethereum && data.ethereum.usd !== undefined) {
+        setText("ethPrice", "$" + formatNumber(data.ethereum.usd, 2));
+      } else {
+        setText("ethPrice", "暫無資料");
       }
     });
   }
 
-  /* ===== 新聞 ===== */
+  /* 國際黃金：Gold API */
+  function loadGold() {
+    var url = "https://api.gold-api.com/price/XAU";
 
+    xhr(url, function(err, data) {
+      if (err || !data || data.price === undefined) {
+        setText("goldPrice", "暫無資料");
+        return;
+      }
+
+      /* 黃金價格固定顯示小數點後兩位 */
+      setText("goldPrice", "$" + formatNumber(data.price, 2));
+    });
+  }
+
+  /* 避免新聞標題中的 HTML 被當成程式碼 */
   function escapeHTML(s) {
     return String(s || "")
       .replace(/&/g, "&amp;")
@@ -599,19 +598,26 @@ body {
       .replace(/'/g, "&#39;");
   }
 
+  /* Google 新聞 RSS，透過 RSS2JSON 轉換 */
   function loadNews() {
     var box = document.getElementById("newsContent");
 
     var rss =
-      "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant";
+      "https://news.google.com/rss" +
+      "?hl=zh-TW&gl=TW&ceid=TW%3Azh-Hant";
 
     var url =
       "https://api.rss2json.com/v1/api.json?rss_url=" +
       encodeURIComponent(rss);
 
-    xhr(url, function (err, data) {
-      if (err || !data || data.status !== "ok" ||
-          !data.items || !data.items.length) {
+    xhr(url, function(err, data) {
+      if (
+        err ||
+        !data ||
+        data.status !== "ok" ||
+        !data.items ||
+        !data.items.length
+      ) {
         box.innerHTML =
           '<div class="news-status">' +
           "新聞暫時無法載入，將於下次更新時重試。" +
@@ -634,15 +640,23 @@ body {
 
       box.innerHTML = html;
 
-      var now = new Date();
-      document.getElementById("lastUpdate").innerHTML =
-        "電子紙資訊看板｜新聞更新 " +
-        pad(now.getHours()) + ":" + pad(now.getMinutes());
+      updateLastUpdate("新聞更新");
     });
   }
 
-  /* ===== 更新 ===== */
+  /* 更新時間 */
+  function updateLastUpdate(label) {
+    var now = new Date();
 
+    setText(
+      "lastUpdate",
+      "電子紙資訊看板｜" + label + " " +
+      pad(now.getHours()) + ":" +
+      pad(now.getMinutes())
+    );
+  }
+
+  /* 更新所有資料 */
   function refreshAll() {
     loadWeather();
     loadCrypto();
@@ -650,13 +664,18 @@ body {
     loadNews();
   }
 
+  /* 啟動 */
   updateClock();
+  refreshAll();
+
+  /* 時鐘每秒更新 */
   setInterval(updateClock, 1000);
 
-  refreshAll();
-  setInterval(refreshAll, NEWS_REFRESH);
-
-}());
+  /* 資料每 15 分鐘更新 */
+  setInterval(function() {
+    refreshAll();
+  }, REFRESH_INTERVAL);
 </script>
+
 </body>
 </html>
