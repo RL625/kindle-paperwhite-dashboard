@@ -18,7 +18,7 @@
   .page {
     width: 1072px;
     height: 1520px;
-    padding: 35px 40px 25px; /* 壓縮上下留白 */
+    padding: 35px 40px 25px;
     display: table;
     table-layout: fixed;
   }
@@ -151,13 +151,14 @@
     color: #333;
   }
 
-  /* ===== 擴大版即時新聞區塊 ===== */
+  /* ===== 白底黑字新聞區塊 ===== */
   .news-box {
-    background: #000;
-    color: #fff;
-    padding: 30px 35px;
+    background: #fff;
+    color: #000;
+    border: 5px solid #000; /* 粗黑外框 */
+    padding: 25px 30px;
     border-radius: 16px;
-    height: 260px; /* 大幅增加高度 */
+    height: 260px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -167,25 +168,25 @@
     font-weight: bold;
     letter-spacing: 2px;
     margin-bottom: 18px;
-    border-bottom: 2px solid #555;
+    border-bottom: 3px solid #000;
     padding-bottom: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
   .news-badge {
-    background: #fff;
-    color: #000;
+    background: #000;
+    color: #fff;
     font-size: 20px;
     padding: 3px 12px;
     font-weight: bold;
     border-radius: 4px;
   }
   #news-title {
-    font-size: 38px; /* 放大新聞字體 */
+    font-size: 38px;
     font-weight: bold;
     line-height: 1.45;
-    height: 160px; /* 容納 3 行大字 */
+    height: 160px;
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -245,7 +246,7 @@
     </div>
   </div>
 
-  <!-- 擴大版新聞區塊 -->
+  <!-- 白底黑字新聞區塊 -->
   <div class="news-box">
     <div class="news-header">
       <span>台灣即時頭條 NEWS</span>
@@ -287,7 +288,6 @@
     req.send(null);
   }
   
-  // 強制鎖定小數點 2 位
   function fmtGold(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
     var fixed = (Math.floor(n * 100) / 100).toFixed(2);
@@ -351,7 +351,6 @@
     });
   }
 
-  // 【黃金漲跌幅修復】透過雙 API 取得現價與開盤價，強制計算 24h 漲跌幅
   function loadGold() {
     xhr("https://api.gold-api.com/price/XAU", function (err, data) {
       if (err || !data || typeof data.price !== "number") {
@@ -361,14 +360,12 @@
       var currentPrice = data.price;
       document.getElementById("gold").innerHTML = "$" + fmtGold(currentPrice);
       
-      // 透過 open/prev_close 計算 24h 漲跌幅
       if (typeof data.open_price === "number" && data.open_price > 0) {
         var changePct = ((currentPrice - data.open_price) / data.open_price) * 100;
         setChange("goldchange", changePct);
       } else if (typeof data.chp === "number") {
         setChange("goldchange", data.chp);
       } else {
-        // 備用請求：抓取歷史數據計算
         xhr("<unsafe_url>https://api.gold-api.com/stat</unsafe_url>", function (err2, stat) {
           if (!err2 && stat && typeof stat.open === "number") {
             var changePct2 = ((currentPrice - stat.open) / stat.open) * 100;
@@ -382,7 +379,6 @@
   }
 
   function loadNews() {
-    // 透過 rss2json 代理抓取 Yahoo 台灣即時頭條
     var url = "<unsafe_url>https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ftw.news.yahoo.com%2Frss%2F</unsafe_url>";
     
     xhr(url, function (err, data) {
@@ -415,8 +411,6 @@
 
   updateClock();
   setInterval(updateClock, 1000);
-  
-  // 每 25 秒輪播下一則新聞
   setInterval(showNews, 25000);
   
   refreshAll();
