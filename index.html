@@ -11,7 +11,6 @@
     background: #fff;
     color: #000;
     width: 1072px;
-    /* 稍微延伸高度以補滿底部空白 */
     height: 1520px;
     overflow: hidden;
     font-family: Arial, "Noto Sans TC", sans-serif;
@@ -19,7 +18,6 @@
   .page {
     width: 1072px;
     height: 1520px;
-    /* 加大上下內距，讓內容往下推展 */
     padding: 70px 45px 60px;
     display: table;
     table-layout: fixed;
@@ -193,9 +191,13 @@
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function updateClock() {
     var d = new Date();
+    // 強制校正為 UTC+8 台灣時間
+    var utc = d.getTime() + (d.getTimezoneOffset() * 60000);
+    var twDate = new Date(utc + (3600000 * 8));
+    
     var days = ["日","一","二","三","四","五","六"];
-    document.getElementById("clock").innerHTML = pad(d.getHours()) + ":" + pad(d.getMinutes());
-    document.getElementById("date").innerHTML = d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日 星期" + days[d.getDay()];
+    document.getElementById("clock").innerHTML = pad(twDate.getHours()) + ":" + pad(twDate.getMinutes());
+    document.getElementById("date").innerHTML = twDate.getFullYear() + "年" + (twDate.getMonth()+1) + "月" + twDate.getDate() + "日 星期" + days[twDate.getDay()];
   }
   function xhr(url, callback) {
     var req = new XMLHttpRequest();
@@ -268,8 +270,8 @@
       }
       document.getElementById("gold").innerHTML = "$" + fmt(data.price, 0);
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
-      if (typeof data.ch !== "undefined" && typeof data.chp !== "undefined") {
-        document.getElementById("goldchange").innerHTML = "變動：" + data.ch + "（" + data.chp + "%）";
+      if (typeof <unsafe_url>data.ch</unsafe_url> !== "undefined" && typeof data.chp !== "undefined") {
+        document.getElementById("goldchange").innerHTML = "變動：" + <unsafe_url>data.ch</unsafe_url> + "（" + data.chp + "%）";
       } else {
         document.getElementById("goldchange").innerHTML = "國際現貨參考價";
       }
