@@ -106,7 +106,7 @@
   .market {
     display: table-cell;
     width: 33.33%;
-    padding: 10px 18px;
+    padding: 10px 15px;
     vertical-align: top;
   }
   .market:first-child { padding-left: 0; }
@@ -115,39 +115,40 @@
     border-left: 4px solid #000;
   }
   .asset {
-    font-size: 40px;
+    font-size: 38px;
     font-weight: bold;
     border-bottom: 4px solid #000;
     padding-bottom: 18px;
   }
   .price {
-    font-size: 50px; /* 完美容納小數點後兩位 */
+    font-size: 48px;
     font-weight: bold;
     margin-top: 25px;
     overflow-wrap: break-word;
     letter-spacing: -0.5px;
   }
   
-  /* Apple 風格的漲跌幅膠囊標籤 */
+  /* 極致顯眼：黑底白字 + 粗框標籤 */
   .change-wrapper {
-    margin-top: 18px;
+    margin-top: 20px;
   }
   .change {
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 900;
     display: inline-block;
-    background: #fff;
-    color: #000;
+    background: #000;
+    color: #fff;
     border: 3px solid #000;
-    border-radius: 12px;
-    padding: 6px 14px;
+    border-radius: 10px;
+    padding: 8px 12px;
     letter-spacing: -0.5px;
+    box-shadow: 4px 4px 0px #666; /* 增加立體顯眼度 */
   }
   
   .sub {
     font-size: 24px;
     line-height: 1.5;
-    margin-top: 16px;
+    margin-top: 20px;
     color: #333;
   }
 </style>
@@ -230,16 +231,34 @@
     req.onerror = function () { callback(new Error("network"), null); };
     req.send(null);
   }
-  function fmt(n, digits) {
+  
+  // 【核心修正】強制數字格式化，絕對鎖定小數點位數
+  function fmtGold(n) {
     if (typeof n !== "number" || !isFinite(n)) return "--";
-    return n.toLocaleString ? n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits}) : String(Math.round(n));
+    // 強制截斷至小數點後兩位，並補零
+    var fixed = (Math.floor(n * 100) / 100).toFixed(2);
+    // 加上千分位逗號
+    var parts = fixed.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
   }
+
+  function fmtCrypto(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "--";
+    return Math.round(n).toLocaleString("en-US");
+  }
+
   function setChange(id, value) {
     var el = document.getElementById(id);
-    if (typeof value !== "number") { el.innerHTML = "暫無資料"; return; }
-    // 漲跌幅強制保留小數點後 2 位
-    el.innerHTML = (value > 0 ? "+" : "") + value.toFixed(2) + "%";
+    if (typeof value !== "number" || !isFinite(value)) { 
+      el.innerHTML = "暫無資料"; 
+      return; 
+    }
+    // 強制漲跌幅保留小數點後 2 位，並加上 24h 區間標示
+    var sign = value > 0 ? "+" : "";
+    el.innerHTML = "24h: " + sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
   }
+
   function loadWeather() {
     var url = "https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1";
     xhr(url, function (err, data) {
@@ -272,8 +291,8 @@
         document.getElementById("eth").innerHTML = "暫無資料";
         return;
       }
-      document.getElementById("btc").innerHTML = "$" + fmt(data.bitcoin.usd, 0);
-      document.getElementById("eth").innerHTML = "$" + fmt(data.ethereum.usd, 0);
+      document.getElementById("btc").innerHTML = "$" + fmtCrypto(data.bitcoin.usd);
+      document.getElementById("eth").innerHTML = "$" + fmtCrypto(data.ethereum.usd);
       setChange("btcchange", data.bitcoin.usd_24h_change);
       setChange("ethchange", data.ethereum.usd_24h_change);
     });
@@ -282,14 +301,15 @@
     xhr("https://api.gold-api.com/price/XAU", function (err, data) {
       if (err || !data || typeof data.price !== "number") {
         document.getElementById("gold").innerHTML = "暫無資料";
-        document.getElementById("goldnote").innerHTML = "國際金價 API 連線失敗";
+        document.getElementById("goldnote").innerHTML = "API 連線失敗";
         return;
       }
-      // 黃金價格強制保留小數點後 2 位
-      document.getElementById("gold").innerHTML = "$" + fmt(data.price, 2);
+      // 【絕對鎖定】黃金價格小數點 2 位
+      document.getElementById("gold").innerHTML = "$" + fmtGold(data.price);
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
+      
+      // 黃金 24 小時漲跌幅
       if (typeof data.chp !== "undefined") {
-        // 黃金漲跌幅強制保留小數點後 2 位
         setChange("goldchange", data.chp);
       } else {
         document.getElementById("goldchange").innerHTML = "--";
