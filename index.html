@@ -43,9 +43,10 @@
     letter-spacing: 3px;
   }
   #date {
-    font-size: 48px;
+    font-size: 40px;
     font-weight: bold;
     margin-top: 18px;
+    white-space: nowrap;
   }
   #clock {
     font-size: 115px;
@@ -254,9 +255,9 @@
       el.innerHTML = "暫無資料"; 
       return; 
     }
-    // 強制漲跌幅保留小數點後 2 位，並加上 24h 區間標示
+    // 只顯示漲跌幅數字，不加 24h:
     var sign = value > 0 ? "+" : "";
-    el.innerHTML = "24h: " + sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
+    el.innerHTML = sign + (Math.floor(value * 100) / 100).toFixed(2) + "%";
   }
 
   function loadWeather() {
@@ -309,7 +310,7 @@
       document.getElementById("goldnote").innerHTML = "美元／金衡盎司";
       
       // 黃金 24 小時漲跌幅
-      if (typeof data.chp !== "undefined") {
+      if (typeof data.chp !== "undefined" && data.chp !== null) {
         setChange("goldchange", data.chp);
       } else {
         document.getElementById("goldchange").innerHTML = "--";
